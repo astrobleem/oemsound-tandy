@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Studio programs with Microsoft C 6 and LINK4 in DOSBox-X.
+"""Build the Studio programs and their MIDI driver with Microsoft C 6 and LINK4 in DOSBox-X.
 
   python3 -B src/win30/STUDIO/BUILD.PY --toolchain TOOLS --watcom OW19 --lock EMU.LOCK --out NEWDIR [BEATS ...]
 
 TOOLS holds BIN, INCLUDE, LIB and DDK/286/INC, and is mounted read-only. OW19 is Open Watcom 1.9;
 only its resource compiler is used. The windows are in this folder. The engines come from the places
-that own them and are never copied into this folder: see PROGRAMS. One emulator runs at a time.
+that own them and are never copied into this folder: see PROGRAMS and LIBRARIES. One emulator runs at
+a time.
 """
 from pathlib import Path
 import argparse
@@ -45,6 +46,17 @@ PROGRAMS = {
                 [(PIT+'/JOYMIDI', n) for n in ('JMCORE.C', 'JMCORE.H', 'JOYCORE.C', 'JOYCORE.H', 'JOYCAP.ASM', 'MIDIAPI.H', 'PITCLNT.H')]),
     'MINIMIDI': (['MINIMIDI.C', 'MINIMIDI.RH', 'MMTEST.H'],
                  [(PIT+'/MINIMIDI', n) for n in ('SMF.C', 'SMF.H', 'MIDIAPI.H')]),
+}
+# The MIDI driver: the folder MIDI holds what differs from the published one.
+MIDI = 'src/win30/STUDIO/MIDI'
+SYNTH = [(MIDI, 'MIDISYN.C'), (MIDI, 'MIDISYN.H')] + [(WINLIB, n) for n in ('LTPBASE.H', 'LTMATH.H', 'PERIODS.H', 'PITNOTES.H', 'MIDIMSG.H', 'ENTRY.ASM')]
+FAST = '/ASw /Ot /Oi /Ol /Oe /Og'
+LIBRARIES = {
+    'RAWCLK': ('/AS /Os', [(MIDI, 'TIMECLK.C'), (WINLIB, 'TIMECLK.DEF'), (WINLIB, 'TIMECLK.RSP'), (WINLIB, 'CLOCK.ASM'),
+                           (WINLIB, 'WINHOOK.ASM'), (WINLIB, 'PSGOWN.H')] + CLOCK),
+    'MIDICLK': (FAST, [(MIDI, 'MIDICLK.C'), (MIDI, 'MIDICLK.RSP'), (WINLIB, 'MIDICLK.DEF'), (WINLIB, 'MDAPI.H')] + SYNTH + CLOCK),
+    'MCITNDY': (FAST, [(MIDI, n) for n in ('MCITNDY.C', 'MCITNDY.RSP', 'MCITNDY.DEF', 'SONG.C', 'SONG.H', 'SMF.C', 'SMF.H')] +
+                [(WINLIB, n) for n in ('MCIAPI.H', 'MIDISKIP.H')] + SYNTH + CLOCK),
 }
 CONFIG = """[sdl]
 output=surface
@@ -106,9 +118,13 @@ def lock(path):
 
 
 def gather(name, out):
-    own, others = PROGRAMS[name]
+    if name in LIBRARIES:
+        paths = [ROOT/d/n for d, n in LIBRARIES[name][1]]
+    else:
+        own, others = PROGRAMS[name]
+        paths = [HERE/n for n in own+SHARED+[name+'.DEF', name+'.RSP', name+'.RC', name+'.ICO']]+[ROOT/d/n for d, n in others]
     record = {}
-    for path in [HERE/n for n in own+SHARED+[name+'.DEF', name+'.RSP', name+'.RC', name+'.ICO']]+[ROOT/d/n for d, n in others]:
+    for path in paths:
         data = path.read_bytes()
         (out/path.name).write_bytes(data if path.suffix == '.ICO' else crlf(data))
         record[path.relative_to(ROOT).as_posix()] = pin(crlf(data) if path.suffix != '.ICO' else data)
@@ -117,8 +133,8 @@ def gather(name, out):
 
 def facts(data):
     o = struct.unpack_from('<H', data, 0x3c)[0]
-    if data[o:o+2] != b'NE' or data[o+0x36] != 2 or data[o+0x3e:o+0x40] != b'\x00\x03':
-        raise SystemExit('Not a Windows 3.0 program')
+    if data[o:o+2] != b'NE' or data[o+0x36] != 2:
+        raise SystemExit('Not a Windows program')
     word = lambda n: struct.unpack_from('<H', data, o+n)[0]
     segs = [struct.unpack_from('<4H', data, o+word(0x22)+8*i) for i in range(word(0x1c))]
     return dict(heap=word(0x10), stack=word(0x12), segments=[dict(kind='data' if s[2] & 1 else 'code', bytes=s[3] or 65536) for s in segs])
@@ -135,19 +151,22 @@ def main():
     p.add_argument('--test', action='store_true', help='build the programs that check themselves (GO /TEST runs RAWGUI.EXE)')
     p.add_argument('program', nargs='*', default=[])
     a = p.parse_args()
-    names, out, record = a.program or list(PROGRAMS), a.out.resolve(), {}
+    names, out, record = a.program or [*PROGRAMS, *LIBRARIES], a.out.resolve(), {}
     for n in names:
-        if n not in PROGRAMS:
+        if n not in PROGRAMS and n not in LIBRARIES:
             p.error('unknown program '+n)
     out.mkdir(parents=True)
     for n in names:
         d = out/n
         d.mkdir()
         sources = gather(n, d)
-        objects = re.findall(r'(\w+)\.OBJ', (d/(n+'.RSP')).read_text())
-        lines = ['CL /nologo /c /G0 /Gw /Gs /AS /W3 /Os%s %s.C >> BUILD.LOG\nIF ERRORLEVEL 1 GOTO FAIL' % (' /DSELFTEST' if a.test else '', x) for x in objects if (d/(x+'.C')).exists()]
+        library = n in LIBRARIES
+        script = next(d.glob('*.RSP'))
+        objects = re.findall(r'(\w+)\.OBJ', script.read_text())
+        switches = LIBRARIES[n][0] if library else '/AS /Os'+(' /DSELFTEST' if a.test else '')
+        lines = ['CL /nologo /c /G0 /Gw /Gs /W3 %s %s.C >> BUILD.LOG\nIF ERRORLEVEL 1 GOTO FAIL' % (switches, x) for x in objects if (d/(x+'.C')).exists()]
         lines += ['MASM /MX %s.ASM; >> BUILD.LOG\nIF ERRORLEVEL 1 GOTO FAIL' % x for x in objects if (d/(x+'.ASM')).exists()]
-        lines += ['LINK4 /MAP /NOE /NOD @%s.RSP >> BUILD.LOG\nIF ERRORLEVEL 1 GOTO FAIL' % n]
+        lines += ['LINK4 /MAP /NOE /NOD @%s >> BUILD.LOG\nIF ERRORLEVEL 1 GOTO FAIL' % script.name]
         (d/'BUILD.BAT').write_bytes(crlf(BATCH.format(lines='\n'.join(lines)).encode()))
         (d/'BUILD.CNF').write_text(CONFIG.format(tools=a.toolchain.resolve(), out=d))
         end = time.monotonic()+a.wait
@@ -165,18 +184,21 @@ def main():
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         log = (d/'BUILD.LOG').read_text(errors='replace') if (d/'BUILD.LOG').exists() else 'no log'
         for line in log.splitlines():
-            if 'warning' in line or 'error' in line or 'L4' in line:
+            # C4204 only says that a function with assembler inside is left as it is
+            if ('warning' in line and 'C4204' not in line) or 'error' in line or 'L4' in line:
                 print(n+':', line)
         if 'PASS' not in log or 'FAIL' in log:
             raise SystemExit(n+' was not built: see '+str(d/'BUILD.LOG'))
-        w = a.watcom.resolve()
-        env = dict(os.environ, WATCOM=str(w), PATH=str(w/'binl')+os.pathsep+os.environ['PATH'], INCLUDE=str(w/'h'/'win'))
-        r = subprocess.run(['wrc', '-q', '-30', '-k', '-bt=windows', n+'.RC', n+'.EXE'], cwd=d, env=env, capture_output=True, text=True)
-        if r.returncode or r.stdout.strip():
-            raise SystemExit(r.stdout+r.stderr)
-        data = (d/(n+'.EXE')).read_bytes()
-        record[n] = dict(program=pin(data), **facts(data), sources=sources)
-        shutil.copyfile(d/(n+'.EXE'), out/((n if not a.test else n+'T')+'.EXE'))
+        file = n+('.DLL' if library else '.EXE')
+        if not library:
+            w = a.watcom.resolve()
+            env = dict(os.environ, WATCOM=str(w), PATH=str(w/'binl')+os.pathsep+os.environ['PATH'], INCLUDE=str(w/'h'/'win'))
+            r = subprocess.run(['wrc', '-q', '-30', '-k', '-bt=windows', n+'.RC', n+'.EXE'], cwd=d, env=env, capture_output=True, text=True)
+            if r.returncode or r.stdout.strip():
+                raise SystemExit(r.stdout+r.stderr)
+        data = (d/file).read_bytes()
+        record[n] = dict(file=file, program=pin(data), **facts(data), sources=sources)
+        shutil.copyfile(d/file, out/(file if library or not a.test else n+'T.EXE'))
         print(json.dumps({n: dict(record[n], sources=len(sources))}))
     (out/'BUILD.JSN').write_text(json.dumps(record, indent=1, sort_keys=True)+'\n')
 
