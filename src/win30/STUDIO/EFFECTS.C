@@ -314,12 +314,13 @@ static int reach(int i)                         /* the value as a length */
 static int valueAt(int i, int x)
 {
     long span = (long)high[i] - low[i], v;
+    int last = slideW - 1;                      /* the last pixel is the highest value */
 
-    x = x < 0 ? 0 : x > slideW ? slideW : x;
+    x = x < 0 ? 0 : x > last ? last : x;
     if (i == FX_PITCH)
-        v = (long)x * x * (span / 10) / slideW / slideW * 10 + 20;
+        v = (long)x * x * (span / 10) / last / last * 10 + 20;
     else {
-        v = low[i] + ((long)x * span + slideW / 2) / slideW;
+        v = low[i] + ((long)x * span + last / 2) / last;
         if (i == FX_SLIDE)
             v = v / 100 * 100;
         if (i == FX_DEPTH)

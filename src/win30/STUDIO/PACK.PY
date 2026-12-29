@@ -67,13 +67,13 @@ def own():
 
 
 def sources(record):
-    """Everything that built the programs, this folder, and the source of the published helpers."""
+    """Everything that built the programs, this folder without its guides, and the source of the helpers."""
     files = {}
     for name in record:
         for path in record[name]['sources']:
             files[path] = (ROOT/path).read_bytes()
     for path in sorted(HERE.iterdir()):
-        if path.is_file():
+        if path.is_file() and path.suffix != '.MD':
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
     files['BUILD.JSN'] = crlf((json.dumps(record, indent=1, sort_keys=True)+'\n').encode())
     kits = published()[1]

@@ -37,7 +37,7 @@ static void testEnd(void)
 static void click(int id, int part)             /* part: sixteenths of the width */
 {
     PNCTL *c = PnGet(id);
-    LONG at = MAKELONG(c->x + (int)((long)c->w * part / 16), c->y + c->h / 2);
+    LONG at = MAKELONG(c->x + (int)((long)(c->w - 1) * part / 16), c->y + c->h / 2);
     SendMessage(win, WM_LBUTTONDOWN, 0, at);
     SendMessage(win, WM_LBUTTONUP, 0, at);
 }
@@ -89,8 +89,8 @@ static void testPatch(void)
     check("a key moves the slider", patch.v[FX_SLIDE] == kept.v[FX_SLIDE] + 100 && wantPlay);
     command(win, IDM_UNDO);
     check("undo", !memcmp(&patch, &kept, sizeof patch));
-    click(SLIDE(FX_LEVEL), 15);
-    check("volume to the right is loud", patch.v[FX_LEVEL] <= 1 && selected == FX_LEVEL);
+    click(SLIDE(FX_LEVEL), 16);
+    check("the last pixel is full volume", patch.v[FX_LEVEL] == 0 && selected == FX_LEVEL);
     click(SLIDE(FX_HOLD), 0);
     check("the left end is the lowest value", patch.v[FX_HOLD] == low[FX_HOLD]);
     v = patch.v[FX_TARGET];
