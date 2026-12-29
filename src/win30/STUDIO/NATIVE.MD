@@ -33,7 +33,7 @@ buttons and asks the real sound driver what is on.
 | MML Fiddle | 24 | all five modes |
 | Mini Piano | 24 | all five modes |
 | JoyMIDI | 38 | all five modes |
-| MiniMIDI | 26 | all five modes |
+| MiniMIDI | 28 | all five modes |
 
 Beats Lab's test build is about 2 KB too big for the memory that is free at 640x200x2, so it did not start
 there. The program itself fits and was played there, as in every other mode.
@@ -47,6 +47,9 @@ Beats, Effects, Winamp and Fiddle also save while the disk is full: a file takes
 once there is room. Winamp must leave no temporary file behind and must repair a save that was interrupted
 between its two renames. Its first version failed this test: it emptied `WINAMP.M3U` before writing and
 deleted it when the disk was full.
+
+MiniMIDI has to bring back the instruments of the beginning when it moves back or repeats. Its first version
+kept the later ones and failed both checks.
 
 Beats Lab's engine files are compiled for size now instead of without optimization. The first 1,500 output
 bursts of each of the six demos give the same checksum either way.

@@ -1,165 +1,155 @@
-# OEMSound-Tandy
-
-**Dr. DRAM's Tandy music lab.** Beats, sound effects, text scores and a music
-player for **Windows 3.0 on the Tandy 1000 EX/HX**.
-
-*DWA: DAWs With Attitude. Straight Outta LLMompton.*
-
-Make a bass line, add noise drums, drop a laser onto a step, and let the PC
-speaker join in. The Tandy's three tone voices, noise channel and speaker
-become a little music workstation, all through one shared Windows sound driver.
-
 <p align="center">
-  <img src="docs/SHOTS/SUITE/BEATSFX.PNG" width="640" alt="Tandy Beats Lab playing Effects groove, with three PSG tone lanes, noise and PC-speaker triggers">
-</p>
-<p align="center"><strong>Tandy Beats Lab · Effects groove · Five lanes, eight steps</strong></p>
-
-**[Download Beats + Effects + Fiddle](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/BEATSFX.ZIP)** ·
-[Driver + Winamp installer](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/TWSETUP.EXE) ·
-[All downloads](docs/DOWNLOADS.MD) · [Installation](docs/INSTALL.MD)
-
-## New: the Sound Studio
-
-All seven programs in one folder, with one new look: **Beats Lab, Effects Lab, Winamp, MML Fiddle,
-Mini Piano, JoyMIDI and MiniMIDI**. The same sound, with new windows that draw much faster and
-fit every Windows XT screen from 160x200 to 640x200, in 2, 4 and 16 colors. Winamp starts a MIDI
-song in seconds instead of half a minute or more.
-
-<p align="center">
-  <img src="docs/SHOTS/STUDIO/BEATS.PNG" width="400" alt="The new Beats Lab playing Effects groove in five colors">
-  <img src="docs/SHOTS/STUDIO/MINIMIDI.PNG" width="400" alt="The new MiniMIDI showing channels and the notes of each chip voice">
+  <img src="docs/SHOTS/STUDIO/STUDIO.GIF" width="992" alt="Tandy Sound Studio, moving: Beats Lab runs through a loop while Winamp, MiniMIDI, Effects Lab, Mini Piano and JoyMIDI play">
 </p>
 
-**[Download STUDIO.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP)** · [Guide and pictures](src/win30/STUDIO/README.MD) ·
-[What was tested](src/win30/STUDIO/NATIVE.MD)
+<h1 align="center">OEMSound-Tandy</h1>
 
-Copy the folder to the Tandy and type `GO BEATS`, `GO EFFECTS` or `GO WINAMP`; the other four start
-from Windows. The kits below stay as they are, and songs go both ways.
+<p align="center">
+  <strong>A complete music studio for Windows 3.0 on a Tandy 1000 EX or HX.</strong><br>
+  Seven programs. Three tones, one noise channel and a PC speaker. 640 KB.
+</p>
+
+<p align="center">
+  <strong><a href="https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP">Download STUDIO.ZIP</a></strong> ·
+  <a href="src/win30/STUDIO/README.MD">Guide</a> ·
+  <a href="docs/INSTALL.MD#start-the-sound-studio">Installation</a> ·
+  <a href="docs/DOWNLOADS.MD">All downloads</a>
+</p>
+
+<p align="center"><em>Dr. DRAM's Tandy music lab. DWA: DAWs With Attitude. Straight Outta LLMompton.</em></p>
+
+The picture shows Windows 3.0 in real mode, running the programs in the download. Every program window is an
+unedited recording at its own speed, made one at a time in an emulator that is faster than an EX.
+[How fast is it on an 8088?](#fast-on-an-8088)
 
 ## Make a beat
 
-**Tandy Beats Lab** is the center of the suite: an eight-step editor with
-three PSG tone lanes, noise percussion and an optional PC-speaker bass/effects
-lane. Click cells to build a pattern, change pitches and tempo, then loop it.
+<img align="right" src="docs/SHOTS/STUDIO/BEATS.PNG" width="400" alt="Beats Lab playing Effects groove in five colors">
 
-- **Start with a groove.** Five original note patterns plus **Effects groove**
-  give you something to play and take apart.
-- **Turn effects into instruments.** Import an Effects Lab `.FXP` into a lane,
-  place FX triggers on individual steps and transpose pitched effects.
-- **Keep the whole song together.** Save a `.BTS` with its notes, triggers and
-  embedded patches. You don't need to keep the original patch files beside it.
-- **Stay in control.** Play, silent Pause/Resume and Stop, with keyboard shortcuts
-  and cancellable preparation. Loops keep going until you stop them.
-- **Take notes into Fiddle.** View, copy or export ordinary patterns as MML
-  text scores. Songs with active FX triggers stay in `.BTS`, which preserves
-  their sound shapes.
+**Beats Lab** gives you eight steps and five lanes: three tones, drums and the PC speaker. Click or
+drag over the grid, press **F5**, and it loops until you stop it.
 
-**Try it:** click **Demo** until **Effects groove** appears, then **Play**.
-The laser, pitched-noise explosion and speaker jump play alongside normal
-notes. Effects take time to prepare, especially after editing; **Esc** cancels.
+- Six demo songs to play and take apart
+- A laser or an explosion on any step
+- Songs keep their effects inside one `.BTS` file
+- Mute a lane, take back a mistake, export the song as text
 
-[Beats controls and patch workflow](src/win30/BEATLAB/README.MD)
+<br clear="both">
 
-## Make the sounds, too
+## Make the sound, too
 
-**Effects Lab** turns the same sound hardware into a small synth workbench.
-Start with **Coin, Laser, Boom, Jump or Blip**, then shape pitch sweeps,
-vibrato, envelopes, noise and gating. **Random** makes a variation;
-**Mutate** nudges the current patch.
+<img align="right" src="docs/SHOTS/STUDIO/EFFECTS.PNG" width="400" alt="Effects Lab with the Laser preset: a falling pitch curve over a fading loudness curve">
 
-<p align="center">
-  <img src="docs/SHOTS/SUITE/LASER.PNG" width="400" alt="Effects Lab showing its editable Laser PSG preset">
-  <img src="docs/SHOTS/SUITE/SPEAKER.PNG" width="400" alt="Effects Lab with the Laser preset targeting the PC speaker and unsupported fields disabled">
-</p>
+**Effects Lab** has eleven sliders and draws the pitch and loudness of your sound while you turn them.
 
-Save an editable `.FXP`, import it into Beats, or export compiled C data for
-**libtandy**. PSG and PC speaker are separate targets: speaker effects use
-pitch and on/off gating at fixed physical volume.
+- Start with **Coin, Laser, Boom, Jump** or **Blip**
+- **Random** and **Mutate** for happy accidents
+- Drop the result onto a step in Beats Lab
+- Or export it as a C header for your own game with
+  [libtandy](https://github.com/astrobleem/libtandy)
 
-**A simple workflow:** shape a sound in Effects → save the patch → import it
-onto a Beats step → save the complete song.
-
-[Effects Lab guide](src/win30/EFFECTS/README.MD)
-
-## Prefer notes as text?
-
-**MML Fiddle** lets you edit and play a score directly. Beats exports MML2 for
-PSG parts or MML3 when the optional `[P]` speaker part is used. Open the score
-in Fiddle and change the notes, octaves, lengths and instrument commands.
-
-<p align="center">
-  <img src="docs/SHOTS/SUITE/MML.PNG" width="400" alt="Beats Lab displaying the MML score exported from its Starter pattern">
-  <img src="docs/SHOTS/SUITE/FIDDLE.PNG" width="400" alt="MML Fiddle editing the Starter score exported by Beats Lab">
-</p>
-
-Beats, Effects and Fiddle are all included in **BEATSFX.ZIP**, with original
-patches, the Effects groove song, shared Setup and source.
-[Launch paths](docs/APPS.MD) · [MML guide](src/win30/FIDDLE/README.MD)
+<br clear="both">
 
 ## Just press Play
 
-**Tandy Winamp** plays MIDI, Tandy VGM/VGZ, MOD arrangements, TND and AGI SND
-files. Build a playlist and switch between the **Default** and **Chamber**
-instrument banks for MIDI.
+<img align="right" src="docs/SHOTS/STUDIO/WINAMP.PNG" width="400" alt="Winamp playing the demo tune, with four level meters">
+
+**Winamp** plays MIDI, Tandy VGM and VGZ, MOD, TND and AGI SND. The four meters show what the three
+tones and the noise are really doing.
+
+- Add a whole folder at once; the list is kept for next time
+- Two sets of MIDI instruments: Default and Chamber
+- A MIDI song starts in seconds, not after half a minute
+
+MIDI and MOD are arranged for the chip's voices: square waves, not samples.
+
+<br clear="both">
+
+## Play it, type it, look inside
+
+| | |
+| --- | --- |
+| <img src="docs/SHOTS/STUDIO/PIANO.PNG" width="370" alt="Mini Piano holding a C major chord"> | <img src="docs/SHOTS/STUDIO/JOYMIDI.PNG" width="370" alt="JoyMIDI: a dot on a pad of notes, G4 sounding"> |
+| **Mini Piano.** Eight sounds, a tape recorder, and it names the chord you hold. | **JoyMIDI.** Your joystick is the instrument: sideways is the note, up is louder, and the scale keeps you in tune. |
+| <img src="docs/SHOTS/STUDIO/FIDDLE.PNG" width="370" alt="MML Fiddle playing a text score, with lamps for its five parts"> | <img src="docs/SHOTS/STUDIO/MINIMIDI.PNG" width="370" alt="MiniMIDI with sixteen channel lamps and the note of each chip voice"> |
+| **MML Fiddle.** Music as text. Lamps show which parts sound, and F1 explains the words. | **MiniMIDI.** See what a MIDI file does, channel by channel. Switch one off or hear it alone. |
+
+## Every Tandy screen
+
+160x200, 320x200 and 640x200, in 2, 4 and 16 colors. The same programs fit all five
+[Windows XT](https://github.com/astrobleem/oemdisplay-tandy) modes.
 
 <p align="center">
-  <img src="docs/SHOTS/CURRENT/WINAMP.PNG" width="480" alt="Tandy Winamp playing a MIDI song with the Chamber instrument bank">
+  <img src="docs/SHOTS/STUDIO/MODES.PNG" width="960" alt="Beats Lab, Winamp, JoyMIDI and MiniMIDI in five Tandy screen modes">
 </p>
 
-MIDI is arranged for the available chip voices. MOD playback is a PSG
-square-wave arrangement, not sampled-instrument playback. Tandy VGM/VGZ uses
-the supported PSG register stream.
+## Fast on an 8088
 
-[Get the driver + player](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/TWSETUP.EXE) ·
-[Player guide](experimental/WINAMP30/README.md) · [Supported formats](docs/FORMATS.MD)
+The new windows and the new MIDI driver make the same sound with much less work. Measured on
+[MartyPC](https://github.com/dbalsom/martypc), an emulator that counts 8088 cycles, as a Tandy 1000 at
+7.16 MHz. **A physical EX or HX has not been timed yet.**
 
-The companion [instrument kit](docs/DOWNLOADS.MD) adds **Mini Piano** for mouse
-or keyboard playing, **JoyMIDI** for joystick-controlled notes, and
-**MiniMIDI** for a compact MIDI player.
+| | Earlier kit | Sound Studio |
+| --- | ---: | ---: |
+| Winamp: Play to the first note, 5 KB MIDI | 21 s | **1.7 s** |
+| Winamp: the same, 48 KB MIDI with 14 tracks | 71 s | **3.4 s** |
+| Beats Lab: move to another step | 10 s | **0.1 to 0.2 s** |
+| Beats Lab: Play to the first note | 7.5 s | **2.2 s** |
+| Effects Lab: change a value | 5 to 10 s | **1.0 to 1.4 s** |
+
+[All numbers, 4.77 MHz too, and how it was done](src/win30/STUDIO/README.MD#faster-in-numbers) ·
+[What was tested](src/win30/STUDIO/NATIVE.MD)
 
 ## Get started
 
-1. Download **BEATSFX.ZIP** and extract its complete `BEATSFX` folder, for
-   example to `C:\BEATSFX`. Keep its files together.
-2. Exit Windows to DOS. From that folder, run **TWSETUP** to install the
-   shared sound driver and Winamp.
-3. Run **GO** to start Beats, or **GOFX** to start Effects Lab. If Windows is
-   somewhere other than `C:\WINDOWS`, pass its path, for example
-   `GO C:\WIN30`.
-4. In Beats, choose **Demo**, then **Play**. **F5** toggles Play/Stop,
-   **F6** pauses/resumes and **Esc** stops.
+1. Extract **[STUDIO.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP)**
+   and copy the whole `STUDIO` folder to the Tandy.
+2. Leave Windows. In that folder, run this in DOS:
 
-To open Fiddle, stop and close Beats, then use Program Manager's **File → Run**:
-`C:\BEATSFX\MMLFIDL.EXE`. Stop one sound app before playing another.
+   ```dos
+   TWSETUP
+   GO BEATS
+   ```
 
-Already installed an earlier kit? Use the complete current BEATSFX folder
-and restart Windows before launching it, so an older loaded audio DLL is not
-reused. [Full installation guide](docs/INSTALL.MD)
+   `TWSETUP` installs the shared sound driver, once. If Windows isn't in `C:\WINDOWS`, add its folder:
+   `GO BEATS C:\WIN30`.
+3. Open the **Demos** menu, choose **Effects groove** and press **F5**. **Esc** is always silence.
+
+`GO EFFECTS` and `GO WINAMP` work the same way. Start the other four inside Windows with **File, Run**,
+for example `C:\STUDIO\MINIPIAN.EXE`. **F1** shows the keys of every program. One program at a time can
+have the sound.
+
+Coming from an earlier kit? Leave Windows once first, so that it doesn't go on with the older sound files.
+[Full installation guide](docs/INSTALL.MD)
 
 ### Requirements
 
-- **Tandy 1000 EX or HX**, normal **640 KB** memory and **DOS 3.0 or later**.
-- **Windows 3.0 in real mode**, with a working display setup.
-- A desktop at least **320 pixels wide** for the Beats and Effects Lab of BEATSFX.ZIP. The Sound
-  Studio also fits 160.
-  [Windows XT](https://github.com/astrobleem/oemdisplay-tandy) provides the
-  Tandy display drivers used in the screenshots.
+- **Tandy 1000 EX or HX** with **640 KB** and **DOS 3.0 or later**
+- **Windows 3.0 in real mode**, on a screen at least 160 pixels wide.
+  [Windows XT](https://github.com/astrobleem/oemdisplay-tandy) has the display drivers in these pictures
 
-The apps share one installed `SOUND.DRV`; no separate driver is needed for
-each instrument. They include their own MIDI support rather than registering
-a general WinMM `midiOut` device for arbitrary Windows MIDI software. Windows
-3.1, protected mode and other Tandy/PCjr configurations are outside this kit's
-supported scope.
+Windows 3.1, protected mode and other Tandy or PCjr models are outside the supported scope. IBM PC DOS 3.x
+holds the timer that the sound needs; use the Tandy's own MS-DOS.
+
+The programs bring their own MIDI support. They don't add a MIDI device for other Windows software.
+
+## The earlier kits
+
+They are unchanged, still work, and share their songs, effects and scores with the Studio. Their Beats Lab
+and Effects Lab need a desktop at least 320 pixels wide.
+
+| | |
+| --- | --- |
+| [BEATSFX.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/BEATSFX.ZIP) | Beats Lab, Effects Lab and Fiddle · [Beats](src/win30/BEATLAB/README.MD) · [Effects](src/win30/EFFECTS/README.MD) · [MML](src/win30/FIDDLE/README.MD) |
+| [TWSETUP.EXE](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/TWSETUP.EXE) | Just the sound driver and the earlier Winamp · [Player guide](experimental/WINAMP30/README.md) |
+| [All downloads](docs/DOWNLOADS.MD) | The instrument kit, DOS sound test, tiny video players and more |
+
+[Launch paths](docs/APPS.MD) · [Supported formats](docs/FORMATS.MD) · [Earlier demos](docs/DEMOS.MD)
 
 ## Under the hood
 
-The shared driver brings the Tandy PSG into Windows sound calls and alerts,
-while the apps add music and effects. Supporting apps can also use the PC
-speaker as a square-wave voice. This is synthesized chip sound, not a General
-MIDI sample bank.
+One `SOUND.DRV` brings the Tandy's PSG chip to Windows sounds and alerts, and the programs add the music.
+All of it is synthesized; there is no sample bank.
 
-[Source and build guide](docs/DEVELOP.MD) · [Earlier demos](docs/DEMOS.MD) ·
-[License](LICENSE) · [Component licensing](docs/DEVELOP.MD#licensing)
-
-Beats, Effects and Fiddle: fresh captures of the published kit in DOSBox-X,
-Windows 3.0 real mode, 320×200. Winamp: current published player.
+[Source and build guide](docs/DEVELOP.MD) · [Studio source](src/win30/STUDIO) · [License](LICENSE) ·
+[Component licensing](docs/DEVELOP.MD#licensing)

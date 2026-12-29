@@ -9,7 +9,7 @@ song in seconds instead of half a minute or more.
 [What was tested](NATIVE.MD) · [All downloads](../../../docs/DOWNLOADS.MD)
 
 <p align="center">
-  <img src="../../../docs/SHOTS/STUDIO/BEATS.PNG" width="640" alt="Beats Lab playing Effects groove: five colored lanes of eight steps, with laser, explosion and jump effects among the notes">
+  <img src="../../../docs/SHOTS/STUDIO/STUDIO.GIF" width="992" alt="Six of the programs at work: Beats Lab runs through a loop while Winamp, MiniMIDI, Effects Lab, Mini Piano and JoyMIDI play">
 </p>
 
 ## Start

@@ -136,4 +136,6 @@ the bounded native preview is under review in
 
 [STUDIO](STUDIO) holds captures of the packed `STUDIO.ZIP` on genuine Windows 3.0 in DOSBox-X, 320x200x16,
 unedited. `MODES.PNG` puts captures from all five screen modes side by side, stretched to the shape of a
-monitor. [Test record](../../src/win30/STUDIO/NATIVE.MD).
+monitor. `STUDIO.GIF` puts recordings of six programs side by side: made one at a time, unedited, shown at the
+speed of the emulator, which is faster than an EX. Only the title above them was added.
+[Test record](../../src/win30/STUDIO/NATIVE.MD).

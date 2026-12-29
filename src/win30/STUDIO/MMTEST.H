@@ -4,11 +4,12 @@ static char testLog[3072];
 static unsigned testBytes;
 static int testStage, failures;
 static DWORD testAt;
-/* 120 beats a minute, 96 ticks: E2 (too low) on channel 1, G4 on 2, a kick, C4 on 16; then C8 */
+/* 120 beats a minute, 96 ticks: E2 (too low) on channel 1, G4 on 2, a kick, C4 on 16; then C8, and
+ * channel 3 gets its first instrument */
 static BYTE song[] = {'M','T','h','d', 0,0,0,6, 0,0, 0,1, 0,96, 'M','T','r','k', 0,0,0,58,
     0,0xc0,32, 0,0xc1,16, 0,0x90,40,100, 0,0x91,67,100, 0,0x99,36,100, 0,0x9f,60,100,
     96,0x80,40,0, 0,0x81,67,0, 0,0x89,36,0, 0,0x8f,60,0,
-    0,0x90,108,100, 96,0x80,108,0, 0,0xb0,7,100, 0,0xff,0x2f,0};
+    0,0xc2,80, 0,0x90,108,100, 96,0x80,108,0, 0,0xb0,7,100, 0,0xff,0x2f,0};
 
 static void check(char *what, int okay)
 {
@@ -89,13 +90,19 @@ static void testTick(void)
         play();
         check("and goes on where it was", !paused && position < 500UL);
         seek(600UL);
-        check("moving ahead keeps the instruments", playing && position == 600UL && debug(32) == 32 && debug(33) == 16);
+        check("moving ahead keeps the instruments", playing && position == 600UL && debug(32) == 32 && debug(33) == 16 && debug(34) == 80);
         seek(0UL);
         check("back to the start", playing && position == 0UL);
         pump(GetTickCount());
         check("which sounds again", debug(0) != 0);
+        check("with the instruments of the start", debug(32) == 32 && debug(33) == 16 && debug(34) == 0);
         fold = 0;
         again = 1;
+        finished = 0;
+        seek(duration);
+        pump(GetTickCount());                   /* starts over */
+        pump(GetTickCount());                   /* and plays the first notes */
+        check("so does repeat", finished == 1 && playing && debug(32) == 32 && debug(33) == 16 && debug(34) == 0);
         finished = 0;
         testStage = 2;
         testAt = now;

@@ -251,6 +251,19 @@ static int more(void)
     return 1;
 }
 
+static int rewindSong(void)                     /* to the first event, with the instruments of a new start */
+{
+    int c;
+
+    for (c = 0; c < 16; c++)
+        if (message(MODM_DATA, 0xc0L | c)) {
+            finish("The sound driver stopped");
+            return 0;
+        }
+    smf_rewind();
+    return more();
+}
+
 static void pump(DWORD now)
 {
     int count = 0;
@@ -273,8 +286,7 @@ static void pump(DWORD now)
     if (!pending && elapsed >= duration) {
         finished++;
         if (again) {
-            smf_rewind();
-            if (!more())
+            if (!rewindSong())
                 return;
             startTick = GetTickCount();
             barDrawn = -1;
@@ -342,7 +354,7 @@ static void stop(void)
         say("Ready");
 }
 
-/* Go to a place in the song: read on without a sound; the instruments are kept. */
+/* Go to a place in the song: read on without a sound, only the instruments change. */
 static void seek(DWORD to)
 {
     int c;
@@ -355,10 +367,8 @@ static void seek(DWORD to)
     for (c = 0; c < 16; c++)
         quiet(c);
     was = SetCursor(LoadCursor(NULL, IDC_WAIT));
-    if (to < position) {
-        smf_rewind();
-        more();
-    }
+    if (to < position)
+        rewindSong();
     while (playing && pending && event.ms < to)
         if (!emit(1) || !more())
             break;
