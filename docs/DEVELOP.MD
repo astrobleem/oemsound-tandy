@@ -14,6 +14,7 @@ These links cover source ownership, builds and measured validation.
 | Beats and its paired mapper | [BEATLAB source/tests](../src/win30/BEATLAB/TESTS/README.md), [validation](../src/win30/BEATLAB/VALIDATE.MD) |
 | Fiddle | [source/build notes](../src/win30/FIDDLE/BUILD.MD) |
 | Effects Lab | [compiler/export/build notes](../src/win30/EFFECTS/BUILD.MD), [validation](../src/win30/EFFECTS/VALIDATE.MD) |
+| Sound Studio: new windows for all seven programs | [build, tests and packer](../src/win30/STUDIO/README.MD#how-it-is-built), [native test record](../src/win30/STUDIO/NATIVE.MD) |
 | Native DOS installer | [Setup interface and build](../src/win30/SETUP/README.MD) |
 
 Read [AGENTS.md](../AGENTS.md) before changing source. Use licensed period

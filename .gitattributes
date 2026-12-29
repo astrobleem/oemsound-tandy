@@ -45,3 +45,5 @@ artifacts/win30/BEATSFX.ZIP -text
 
 # Tandy Sound Studio: sources keep their bytes, because the kit records them.
 src/win30/STUDIO/** -text
+# The Studio kit keeps its exact bytes.
+artifacts/win30/STUDIO.ZIP -text

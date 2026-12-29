@@ -131,3 +131,9 @@ only the pictured state. No listening result or physical-hardware capture is
 claimed. Source is in [libwintandy](https://github.com/astrobleem/libwintandy);
 the bounded native preview is under review in
 [PR 37](https://github.com/astrobleem/oemsound-tandy/pull/37).
+
+## Sound Studio, December 29, 2026
+
+[STUDIO](STUDIO) holds captures of the packed `STUDIO.ZIP` on genuine Windows 3.0 in DOSBox-X, 320x200x16,
+unedited. `MODES.PNG` puts captures from all five screen modes side by side, stretched to the shape of a
+monitor. [Test record](../../src/win30/STUDIO/NATIVE.MD).

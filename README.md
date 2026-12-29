@@ -18,6 +18,23 @@ become a little music workstation, all through one shared Windows sound driver.
 [Driver + Winamp installer](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/TWSETUP.EXE) ·
 [All downloads](docs/DOWNLOADS.MD) · [Installation](docs/INSTALL.MD)
 
+## New: the Sound Studio
+
+All seven programs in one folder, with one new look: **Beats Lab, Effects Lab, Winamp, MML Fiddle,
+Mini Piano, JoyMIDI and MiniMIDI**. Same sound engine, new windows that draw much faster and
+fit every Windows XT screen from 160x200 to 640x200, in 2, 4 and 16 colors.
+
+<p align="center">
+  <img src="docs/SHOTS/STUDIO/BEATS.PNG" width="400" alt="The new Beats Lab playing Effects groove in five colors">
+  <img src="docs/SHOTS/STUDIO/MINIMIDI.PNG" width="400" alt="The new MiniMIDI showing channels and the notes of each chip voice">
+</p>
+
+**[Download STUDIO.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP)** · [Guide and pictures](src/win30/STUDIO/README.MD) ·
+[What was tested](src/win30/STUDIO/NATIVE.MD)
+
+Copy the folder to the Tandy and type `GO BEATS`, `GO EFFECTS` or `GO WINAMP`; the other four start
+from Windows. The kits below stay as they are, and songs go both ways.
+
 ## Make a beat
 
 **Tandy Beats Lab** is the center of the suite: an eight-step editor with
@@ -122,7 +139,8 @@ reused. [Full installation guide](docs/INSTALL.MD)
 
 - **Tandy 1000 EX or HX**, normal **640 KB** memory and **DOS 3.0 or later**.
 - **Windows 3.0 in real mode**, with a working display setup.
-- A desktop at least **320 pixels wide** for Beats and Effects Lab.
+- A desktop at least **320 pixels wide** for the Beats and Effects Lab of BEATSFX.ZIP. The Sound
+  Studio also fits 160.
   [Windows XT](https://github.com/astrobleem/oemdisplay-tandy) provides the
   Tandy display drivers used in the screenshots.
 

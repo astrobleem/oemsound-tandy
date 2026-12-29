@@ -22,6 +22,25 @@ and video support. Close the player and exit Windows normally to return to DOS.
 If you prefer the full **TWXT2.ZIP**, extract its `TWXT2` folder and run
 `SETUP.EXE` inside it instead. Both choices install the same driver and player.
 
+## Start the Sound Studio
+
+**[STUDIO.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP)** holds the new versions of all seven programs. Extract the complete `STUDIO`
+folder and keep its files together. From DOS, for example in `C:\STUDIO`:
+
+```dos
+CD \STUDIO
+TWSETUP
+GO BEATS
+```
+
+`TWSETUP` installs the shared sound driver; skip it if you did that before. `GO EFFECTS` and
+`GO WINAMP` start the other two, and `GO` alone lists all programs. If Windows is elsewhere, add its
+folder: `GO BEATS C:\WIN30`. Fiddle, Mini Piano, JoyMIDI and MiniMIDI start in any Windows session
+with **File → Run**, for example `C:\STUDIO\MINIPIAN.EXE`.
+
+If GO says that IRQ0 has an unrecognized owner, another program holds the timer. IBM PC DOS 3.x does
+that itself; the MS-DOS of the Tandy does not.
+
 <a id="add-music-tools"></a>
 
 ## Start the Beats + Effects suite

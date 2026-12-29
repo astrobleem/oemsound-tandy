@@ -1,0 +1,20 @@
+name: Sound Studio kit
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the kit against its sources and the published helpers
+        run: |
+          python3 -B src/win30/STUDIO/MKFONT.PY --check
+          python3 -B src/win30/STUDIO/MKDEMO.PY --check
+          python3 -B src/win30/STUDIO/PACK.PY --verify

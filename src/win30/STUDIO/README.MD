@@ -46,7 +46,21 @@ Measured on [MartyPC](https://github.com/dbalsom/martypc), an emulator that coun
 a Tandy 1000 at 320x200x16. **These are emulator times, not a physical Tandy.** The old column is the
 published kit on the same emulated machine.
 
-@@TIMES@@
+| | 7.16 MHz: before | now | 4.77 MHz: before | now |
+| --- | ---: | ---: | ---: | ---: |
+| Beats Lab: move to another step | 10 s | 0.1 to 0.2 s | 14 to 21 s | 0.1 to 1.3 s |
+| Beats Lab: next demo | 9 to 11 s | 0.9 to 1.0 s | 16 to 24 s | 1.2 to 1.9 s |
+| Beats Lab: Play to the first sound | 7.5 s | 2.2 s | 14.3 s | 3.3 s |
+| Beats Lab: show the MML text | 37 s | 5 s | 59 s | 8 s |
+| Beats Lab: Windows starts until all is drawn | 56 s | 38 s | 85 s | 53 s |
+| Effects Lab: choose another slider | 3.9 s | 0.2 s | | |
+| Effects Lab: change a value | 5 to 10 s | 1.0 to 1.4 s | | |
+| Fiddle: Play to the first sound | 1.9 s | 0.3 s | 2.8 s | 0.4 s |
+| MiniMIDI: Play to the first sound | 5.3 s | 2.7 s | 8.0 s | 4.1 s |
+
+Mini Piano was quick already: 0.06 s from the key to the sound at 7.16 MHz, before and now. One wait is
+left as it was: Winamp's MIDI driver works out the first seconds of a song before the first note, 21
+seconds for `DEMO.MID` at 7.16 MHz.
 
 ## Older kits
 

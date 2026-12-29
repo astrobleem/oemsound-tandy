@@ -13,6 +13,10 @@ All these Windows apps use the same shared sound installation.
 | **JoyMIDI** | Choose the joystick port, collect Range, Center, then Arm. Button 1 plays; Esc/Panic mutes. | `C:\PITEXPR\JOYMIDI.EXE` |
 | **MiniMIDI** | Browse to a MIDI file and Play. Stop/Esc releases sound. | `C:\PITEXPR\MINIMIDI.EXE` |
 
+The [Sound Studio](../src/win30/STUDIO/README.MD) has new versions of all seven in one folder. With
+it, `GO BEATS`, `GO EFFECTS` and `GO WINAMP` start from DOS in `C:\STUDIO`; `MMLFIDL.EXE`,
+`MINIPIAN.EXE`, `JOYMIDI.EXE` and `MINIMIDI.EXE` start with File → Run. F1 shows the keys of each.
+
 Paths assume you extracted each kit directly on C:. Use the matching path if
 you chose another folder. For Fiddle, stop and close Beats, then enter its EXE
 path in Program Manager's File → Run. For the companion instruments, follow
