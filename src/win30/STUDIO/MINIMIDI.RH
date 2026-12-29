@@ -1,0 +1,14 @@
+#define IDM_PLAY 101
+#define IDM_STOP 102
+#define IDM_BACK 103
+#define IDM_AHEAD 104
+#define IDM_OPEN 105
+#define IDM_AGAIN 106
+#define IDM_FOLD 107
+#define IDM_ALL 108
+#define IDM_SPEAKER 109
+#define IDM_KEYS 110
+#define IDM_ABOUT 111
+#define IDM_EXIT 112
+#define IDC_NAME 200
+#define IDC_TIME 201

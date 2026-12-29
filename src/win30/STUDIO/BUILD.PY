@@ -43,6 +43,8 @@ PROGRAMS = {
                 [('src/win30/FIDDLE', n) for n in ('MMLCORE.C', 'MMLCORE.H', 'MIDIAPI.H')]),
     'JOYMIDI': (['JOYMIDI.C', 'JOYMIDI.RH', 'JMTEST.H'],
                 [(PIT+'/JOYMIDI', n) for n in ('JMCORE.C', 'JMCORE.H', 'JOYCORE.C', 'JOYCORE.H', 'JOYCAP.ASM', 'MIDIAPI.H', 'PITCLNT.H')]),
+    'MINIMIDI': (['MINIMIDI.C', 'MINIMIDI.RH', 'MMTEST.H'],
+                 [(PIT+'/MINIMIDI', n) for n in ('SMF.C', 'SMF.H', 'MIDIAPI.H')]),
 }
 CONFIG = """[sdl]
 output=surface

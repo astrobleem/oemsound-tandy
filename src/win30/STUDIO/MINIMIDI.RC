@@ -1,0 +1,28 @@
+#include "MINIMIDI.RH"
+MINIMIDI ICON MINIMIDI.ICO
+MINIMIDI MENU
+BEGIN
+ POPUP "&File"
+ BEGIN
+  MENUITEM "&Open...\tCtrl+O", IDM_OPEN
+  MENUITEM SEPARATOR
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Play"
+ BEGIN
+  MENUITEM "&Play or pause\tSpace", IDM_PLAY
+  MENUITEM "&Stop\tEsc", IDM_STOP
+  MENUITEM "&Back 10 seconds\tLeft", IDM_BACK
+  MENUITEM "A&head 10 seconds\tRight", IDM_AHEAD
+  MENUITEM SEPARATOR
+  MENUITEM "&Repeat\tR", IDM_AGAIN
+  MENUITEM "Move by &octaves\tO", IDM_FOLD
+  MENUITEM "&All channels on\tA", IDM_ALL
+  MENUITEM "P&C speaker\tF3", IDM_SPEAKER
+ END
+ POPUP "&Help"
+ BEGIN
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "&About", IDM_ABOUT
+ END
+END
