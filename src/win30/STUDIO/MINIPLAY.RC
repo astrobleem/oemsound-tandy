@@ -1,0 +1,58 @@
+#include "MINIPLAY.RH"
+WINAMP ICON MINIPLAY.ICO
+WINAMP MENU
+BEGIN
+ POPUP "&Songs"
+ BEGIN
+  MENUITEM "&Add songs...\tIns", IDM_ADD
+  MENUITEM "&Remove song\tDel", IDM_REMOVE
+  MENUITEM "&Empty the list", IDM_CLEAR
+  MENUITEM SEPARATOR
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Play"
+ BEGIN
+  MENUITEM "&Play\tEnter", IDM_PLAY
+  MENUITEM "P&ause\tSpace", IDM_PAUSE
+  MENUITEM "&Stop\tEsc", IDM_STOP
+  MENUITEM SEPARATOR
+  MENUITEM "&Next song\tRight", IDM_NEXT
+  MENUITEM "&Last song\tLeft", IDM_LAST
+  MENUITEM SEPARATOR
+  MENUITEM "&Repeat list\tR", IDM_REPEAT
+  MENUITEM "&Chamber sounds\tB", IDM_BANK
+ END
+ POPUP "&Help"
+ BEGIN
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "&About", IDM_ABOUT
+ END
+END
+SMALL MENU
+BEGIN
+ POPUP "&Songs"
+ BEGIN
+  MENUITEM "&Add songs...\tIns", IDM_ADD
+  MENUITEM "&Remove song\tDel", IDM_REMOVE
+  MENUITEM "&Empty the list", IDM_CLEAR
+  MENUITEM SEPARATOR
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Play"
+ BEGIN
+  MENUITEM "&Play\tEnter", IDM_PLAY
+  MENUITEM "P&ause\tSpace", IDM_PAUSE
+  MENUITEM "&Stop\tEsc", IDM_STOP
+  MENUITEM SEPARATOR
+  MENUITEM "&Next song\tRight", IDM_NEXT
+  MENUITEM "&Last song\tLeft", IDM_LAST
+  MENUITEM SEPARATOR
+  MENUITEM "&Repeat list\tR", IDM_REPEAT
+  MENUITEM "&Chamber sounds\tB", IDM_BANK
+ END
+ POPUP "&?"
+ BEGIN
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "&About", IDM_ABOUT
+ END
+END

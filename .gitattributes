@@ -42,3 +42,6 @@ examples/BUDDY/WINSRC.ZIP -text
 
 # Approved Beats Effects native package retains its exact published bytes.
 artifacts/win30/BEATSFX.ZIP -text
+
+# Tandy Sound Studio: sources keep their bytes, because the kit records them.
+src/win30/STUDIO/** -text

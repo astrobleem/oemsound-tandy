@@ -1,0 +1,17 @@
+#define IDM_PLAY 101
+#define IDM_PAUSE 102
+#define IDM_STOP 103
+#define IDM_NEXT 104
+#define IDM_LAST 105
+#define IDM_ADD 106
+#define IDM_REMOVE 107
+#define IDM_CLEAR 108
+#define IDM_REPEAT 109
+#define IDM_BANK 110
+#define IDM_KEYS 111
+#define IDM_ABOUT 112
+#define IDM_EXIT 113
+#define IDC_NAME 200
+#define IDC_STATUS 201
+#define IDC_GLASS 202
+#define IDC_COLON 203

@@ -1,0 +1,52 @@
+#include "MINIPIAN.RH"
+PIANO ICON MINIPIAN.ICO
+PIANO MENU
+BEGIN
+ POPUP "&Piano"
+ BEGIN
+  MENUITEM "Octave &down\tLeft", IDM_LOWER
+  MENUITEM "Octave &up\tRight", IDM_HIGHER
+  MENUITEM "&Next sound\tDown", IDM_NEXTSOUND
+  MENUITEM "&Last sound\tUp", IDM_LASTSOUND
+  MENUITEM "PC &speaker\tF3", IDM_SPEAKER
+  MENUITEM SEPARATOR
+  MENUITEM "All &notes off\tEsc", IDM_STOP
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Tape"
+ BEGIN
+  MENUITEM "&Record\tR", IDM_RECORD
+  MENUITEM "&Play\tP", IDM_REPLAY
+  MENUITEM "&Stop\tEsc", IDM_STOP
+ END
+ POPUP "&Help"
+ BEGIN
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "&About", IDM_ABOUT
+ END
+END
+SMALL MENU
+BEGIN
+ POPUP "&Piano"
+ BEGIN
+  MENUITEM "Octave &down\tLeft", IDM_LOWER
+  MENUITEM "Octave &up\tRight", IDM_HIGHER
+  MENUITEM "&Next sound\tDown", IDM_NEXTSOUND
+  MENUITEM "&Last sound\tUp", IDM_LASTSOUND
+  MENUITEM "PC &speaker\tF3", IDM_SPEAKER
+  MENUITEM SEPARATOR
+  MENUITEM "All &notes off\tEsc", IDM_STOP
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Tape"
+ BEGIN
+  MENUITEM "&Record\tR", IDM_RECORD
+  MENUITEM "&Play\tP", IDM_REPLAY
+  MENUITEM "&Stop\tEsc", IDM_STOP
+ END
+ POPUP "&?"
+ BEGIN
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "&About", IDM_ABOUT
+ END
+END
