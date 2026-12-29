@@ -134,7 +134,7 @@ static WORD progress(WORD phase, DWORD done, DWORD total)
         return 1;
     openTick = GetTickCount();
     if (phase == FMT_INFLATE && total) {
-        wsprintf(text, "Opening %u%%", (WORD)(done >= total ? 100 : done * 100UL / total));
+        wsprintf(text, "Opening %u%%", (WORD)(done >= total ? 100UL : done * 100UL / total));
         say(text);
     } else
         say("Checking");
@@ -356,7 +356,7 @@ static void showList(void)
         n = top + i;
         pick = n == (int)songs.selected && n < (int)songs.count;
         if (n < (int)songs.count) {
-            wsprintf(s, "%s%d. %s", (LPSTR)(n == now ? "\1" : ""), n + 1, (LPSTR)leaf(PLLGet(&songs, n)));
+            wsprintf(s, "%s%d. %s", (LPSTR)(n == now ? "\1" : pnX > 1 ? "  " : " "), n + 1, (LPSTR)leaf(PLLGet(&songs, n)));
             s[PN_TEXT - 1] = 0;
         } else
             s[0] = 0;
@@ -447,13 +447,14 @@ static void removeSong(void)
     show();
 }
 
-/* the list is a plain M3U text beside the program */
+/* The list is a plain M3U text beside the program. A name without a folder means the folder of the
+ * program, so that the whole kit can move. */
 static void loadList(void)
 {
     HFILE f;
     static char buf[513];
     char path[144], line[144];
-    int n, i, k = 0;
+    int n, i, k = 0, home = strlen(directory);
 
     strcpy(path, directory);
     strcat(path, "WINAMP.M3U");
@@ -465,7 +466,11 @@ static void loadList(void)
         for (i = 0; i < n; i++)
             if (buf[i] == '\r' || buf[i] == '\n') {
                 line[k] = 0;
-                if (k > 4 && line[0] != '#' && !access(line, 0))
+                if (k && !strchr(line, '\\') && line[1] != ':' && k + home < 144) {
+                    memmove(line + home, line, k + 1);
+                    memcpy(line, directory, home);
+                }
+                if (k > 4 && line[0] != '#' && line[home] != '#' && !access(line, 0))
                     PLLAdd(&songs, line);
                 k = 0;
             } else if (k < 143)
@@ -478,6 +483,7 @@ static void saveList(void)
     HFILE f;
     char path[144];
     int i, bad = 0, n;
+    char *p;
 
     if (!listChanged)
         return;
@@ -487,7 +493,11 @@ static void saveList(void)
     if (f == HFILE_ERROR)
         return;
     for (i = 0; i < (int)songs.count; i++) {
-        wsprintf(text, "%s\r\n", (LPSTR)PLLGet(&songs, i));
+        p = (char *)PLLGet(&songs, i);
+        n = strlen(directory);
+        if (!strncmp(p, directory, n) && !strchr(p + n, '\\'))
+            p += n;
+        wsprintf(text, "%s\r\n", (LPSTR)p);
         n = strlen(text);
         bad |= (int)_lwrite(f, text, n) != n;
     }
@@ -674,6 +684,10 @@ static void key(WORD k)
     }
 }
 
+#ifdef SELFTEST
+#include "WPTEST.H"
+#endif
+
 /* ---- window --------------------------------------------------------------- */
 
 static void layout(HWND w)
@@ -799,6 +813,9 @@ LONG FAR PASCAL WndProc(HWND w, unsigned m, WORD a, LONG b)
         return 0;
     case WM_TIMER:
         tick();
+#ifdef SELFTEST
+        testTick();
+#endif
         return 0;
     case MC_NOTIFYMSG:
         if (device && (WORD)b == device) {
@@ -940,6 +957,9 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
         DispatchMessage(&g);
         service();
     }
+#ifdef SELFTEST
+    testEnd();
+#endif
     FreeLibrary(module);
     return 0;
 }

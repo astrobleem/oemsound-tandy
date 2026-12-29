@@ -123,7 +123,7 @@ static void nameChord(void)
             at[i % 12] = 1;
         }
     if (!n) {
-        say(taping ? "Recording" : "Play the keys, or hold the mouse on them");
+        say(taping ? "Recording" : "Play the keys, or click on them");
         return;
     }
     if (count == 3)

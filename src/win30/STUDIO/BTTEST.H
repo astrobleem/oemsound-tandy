@@ -1,10 +1,22 @@
 /* BTTEST.H: Beats Lab checks itself in the test build (BUILD.PY --test), which GO /TEST starts as RAWGUI.EXE.
  * The transport checks are those of BEATLAB/BEATS.C. The log is C:\BEATS.LOG. SPDX-License-Identifier: MIT */
-static char testLog[4096];
+static char testLog[512];                      /* small: at 640x200 every kilobyte counts */
 static unsigned testBytes;
 static int testStage, failures;
 static DWORD testAt;
 static WORD heldAt;
+
+static void testFlush(void)
+{
+    static int begun;
+    HFILE f = begun ? _lopen("C:\\BEATS.LOG", OF_WRITE) : _lcreat("C:\\BEATS.LOG", 0);
+
+    begun = 1;
+    _llseek(f, 0L, 2);
+    _lwrite(f, testLog, testBytes);
+    _lclose(f);
+    testBytes = 0;
+}
 
 static void check(char *what, int okay)
 {
@@ -14,22 +26,18 @@ static void check(char *what, int okay)
     failures += !okay;
     wsprintf(line, "%s %s\r\n", (LPSTR)(okay ? "PASS" : "FAIL"), (LPSTR)what);
     n = strlen(line);
-    if (testBytes + n < sizeof testLog) {
-        memcpy(testLog + testBytes, line, n);
-        testBytes += n;
-    }
+    if (testBytes + n > sizeof testLog)
+        testFlush();
+    memcpy(testLog + testBytes, line, n);
+    testBytes += n;
 }
 
 static void testEnd(void)
 {
-    char line[40];
-    HFILE f = _lcreat("C:\\BEATS.LOG", 0);
-
     check("close releases the transport", !opened && debug && debug(10) == 0);
-    wsprintf(line, "TOTAL_FAILURES=%d\r\n", failures);
-    _lwrite(f, testLog, testBytes);
-    _lwrite(f, line, strlen(line));
-    _lclose(f);
+    testFlush();
+    testBytes = wsprintf(testLog, "TOTAL_FAILURES=%d\r\n", failures);
+    testFlush();
     ExitWindows(0L, 0);
 }
 

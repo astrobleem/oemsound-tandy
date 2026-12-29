@@ -52,8 +52,7 @@ static int low[FIELDS] = {19, -7800, 0, 0, 0, 1, 0, 0, 0, 1, 0};
 static int high[FIELDS] = {7900, 7800, 2000, 20, 99, 100, 99, 15, 8, 100, 100};
 static char *label[FIELDS] = {"PITCH HZ", "SLIDE", "VIBRATO", "VIB RATE", "ATTACK", "HOLD",
                               "RELEASE", "VOLUME", "NOISE", "GATE ON", "GATE OFF"};
-static char *noise[9] = {"TONE", "HISS HI", "HISS MID", "HISS LOW", "HISS TONE", "BUZZ HI", "BUZZ MID", "BUZZ LOW", "BUZZ TONE"};
-static char *noiseShort[9] = {"TONE", "HISS1", "HISS2", "HISS3", "HISST", "BUZZ1", "BUZZ2", "BUZZ3", "BUZZT"};
+static char *noise[9] = {"TONE", "HISS1", "HISS2", "HISS3", "HISS*", "BUZZ1", "BUZZ2", "BUZZ3", "BUZZ*"};
 static char *preset[5] = {"COIN", "LASER", "BOOM", "JUMP", "BLIP"};
 #ifdef SELFTEST
 static int testing = 1;
@@ -356,7 +355,7 @@ static void showField(int i)
     if (!on)
         strcpy(s, "-");
     else if (i == FX_NOISE)
-        strcpy(s, pnX ? noise[patch.v[i]] : noiseShort[patch.v[i]]);
+        strcpy(s, noise[patch.v[i]]);
     else
         wsprintf(s, "%d", i == FX_LEVEL ? 15 - patch.v[i] : patch.v[i]);
     PnSet(VALUE(i), s, -1, on ? K_TEXT : K_SOFT, -1);
@@ -379,9 +378,10 @@ static void showAll(void)
 
 static void showLength(void)
 {
-    char s[40];
+    char s[60];
     unsigned n = (clip.count - 1) * 10 / 6;
-    wsprintf(s, "%u.%02u seconds", n / 100, n % 100);
+    wsprintf(s, "%u.%02u seconds%s", n / 100, n % 100,
+             (LPSTR)(patch.v[FX_NOISE] && !(patch.v[FX_NOISE] & 3) && !patch.v[FX_TARGET] ? "; the noise follows the pitch" : ""));
     say(s);
 }
 
@@ -725,7 +725,7 @@ static void layout(HWND w)
     nameW = small ? 33 : 70 * u;
     valueW = small ? 23 : 40 * u;
     tiny = small ? S_MINI : 0;
-    slideW = colw - nameW - valueW - (small ? 3 : 6 * u);
+    slideW = colw - nameW - valueW - (small ? 5 : 6 * u);
     slideH = 6;
     for (i = 0; i < FIELDS; i++) {
         x = (i / 6) * colw + (small ? 1 : 2 * u);
@@ -923,7 +923,7 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
     wc.lpszClassName = "TandyEffects";
     if (!RegisterClass(&wc))
         return 4;
-    w = CreateWindow("TandyEffects", TITLE, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
+    w = CreateWindow("TandyEffects", GetSystemMetrics(SM_CXSCREEN) < 320 ? "Effects Lab" : TITLE, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                      0, 0, n > 640 ? 640 : n, n < 320 ? 200 : 182, NULL, NULL, inst, NULL);
     if (!w) {
         MessageBox(NULL, trouble, TITLE, MB_OK | MB_ICONEXCLAMATION);

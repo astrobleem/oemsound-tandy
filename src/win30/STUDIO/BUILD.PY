@@ -33,7 +33,7 @@ PROGRAMS = {
               [('src/win30/EFFECTS', 'FXCORE.C'), ('src/win30/EFFECTS', 'FXCORE.H'), (WINLIB, 'FXMERGE.C'), (WINLIB, 'FXMERGE.H')] + CLOCK),
     'EFFECTS': (['EFFECTS.C', 'EFFECTS.RH', 'FXTEST.H'],
                 [('src/win30/EFFECTS', 'FXCORE.C'), ('src/win30/EFFECTS', 'FXCORE.H')] + CLOCK),
-    'MINIPLAY': (['MINIPLAY.C', 'MINIPLAY.RH'],
+    'MINIPLAY': (['MINIPLAY.C', 'MINIPLAY.RH', 'WPTEST.H'],
                  [('src/win30/PLAYER', n) for n in ('LWAUDIO.H', 'MCIAPI.H', 'RAWAPP.C', 'RAWAPP.H', 'RAWFILE.C', 'RAWFILE.H', 'FMTAPP.C',
                                                     'FMTAPP.H', 'FMTCORE.C', 'FMTCORE.H', 'VGM.C', 'VGM.H', 'VGMGRP.C', 'VGMGRP.H', 'MODPLAY.C',
                                                     'MODPLAY.H', 'GUNZIP.C', 'GUNZIP.H', 'PLLIST.C', 'PLLIST.H', 'TCBURST.H', 'TIMECLK.H')]),

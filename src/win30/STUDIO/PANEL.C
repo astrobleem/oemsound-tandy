@@ -136,7 +136,7 @@ static int miniLength(char *s)
 }
 
 /* the whole word as one bitmap, so that a small label costs one blit */
-static void miniText(HDC to, int x, int y, char *s, DWORD how)
+static void miniText(HDC to, int x, int y, int room, char *s, DWORD how)
 {
     static BYTE bits[5][24];
     HBITMAP map, was;
@@ -163,7 +163,7 @@ static void miniText(HDC to, int x, int y, char *s, DWORD how)
     dc = CreateCompatibleDC(sheet);
     if (map && dc) {
         was = SelectObject(dc, map);
-        BitBlt(to, x, y, wide, 5, dc, 0, 0, how);
+        BitBlt(to, x, y, wide < room ? wide : room, 5, dc, 0, 0, how);
         SelectObject(dc, was);
     }
     if (dc)
@@ -261,7 +261,7 @@ static void drawTile(TILE *t)
         tx += iw + 2 * cut;
     }
     if (*s && mini)
-        miniText(sheet, tx, y + (h - 5) / 2, s, SRCAND);
+        miniText(sheet, tx, y + (h - 5) / 2, x + w - tx, s, SRCAND);
     else if (*s) {
         SetBkMode(sheet, TRANSPARENT);
         TextOut(sheet, tx, y + (h - th) / 2 - tm.tmInternalLeading, s, strlen(s));
@@ -324,7 +324,7 @@ void PnLine(HDC dc, int x, int y, int w, int h, int ink, int paper, char *text)
         ExtTextOut(dc, x, y + (h - tm.tmHeight) / 2, ETO_OPAQUE | ETO_CLIPPED, &r, text, strlen(text), NULL);
     } else {
         ExtTextOut(dc, x, y, ETO_OPAQUE, &r, "", 0, NULL);
-        miniText(dc, x, y + (h - 5) / 2, text, SRCCOPY);
+        miniText(dc, x, y + (h - 5) / 2, w, text, SRCCOPY);
     }
     SelectObject(dc, old);
 }

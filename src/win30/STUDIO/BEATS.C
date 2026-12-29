@@ -1225,7 +1225,7 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
     wc.lpszClassName = "DWABeats";
     if (!RegisterClass(&wc))
         return 4;
-    w = CreateWindow("DWABeats", TITLE, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN,
+    w = CreateWindow("DWABeats", GetSystemMetrics(SM_CXSCREEN) < 320 ? "Beats Lab" : TITLE, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN,
                      0, 0, n > 640 ? 640 : n, n < 320 ? 200 : 182, NULL, NULL, inst, NULL);
     if (!w) {
         MessageBox(NULL, trouble, TITLE, MB_OK | MB_ICONEXCLAMATION);
