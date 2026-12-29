@@ -11,7 +11,9 @@ MIT License, Copyright (c) 2026 Windows XT contributors:
 
 MIT License, Copyright (c) 2026 OpenAI:
   the MIDI file reader SMF.C, the player and transport files that SOURCE.ZIP
-  marks this way, the libtandy parts of Effects Lab
+  marks this way, the libtandy parts of Effects Lab, and the MIDI driver
+  (RAWCLK, MIDICLK and MCITNDY). Its changes for this kit, in the folder MIDI:
+  Copyright (c) 2026 Windows XT contributors, MIT License
 
 MIT License, Copyright (c) 2026 EXJOY contributors:
   the joystick reader JOYCORE.C and JOYCAP.ASM

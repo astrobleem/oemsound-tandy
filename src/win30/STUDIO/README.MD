@@ -1,8 +1,9 @@
 # Tandy Sound Studio
 
 Seven music programs for Windows 3.0 on the Tandy 1000 EX and HX, in one look and one folder.
-They do what Beats Lab, Effects Lab, Winamp, Fiddle, Mini Piano, JoyMIDI and MiniMIDI always did,
-on the same sound engine, but they draw much faster and fit every Windows XT screen.
+They do what Beats Lab, Effects Lab, Winamp, Fiddle, Mini Piano, JoyMIDI and MiniMIDI always did
+and sound the same, but they draw much faster and fit every Windows XT screen. Winamp starts a MIDI
+song in seconds instead of half a minute or more.
 
 [Download STUDIO.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP) ·
 [What was tested](NATIVE.MD) · [All downloads](../../../docs/DOWNLOADS.MD)
@@ -57,21 +58,49 @@ published kit on the same emulated machine.
 | Effects Lab: change a value | 5 to 10 s | 1.0 to 1.4 s | | |
 | Fiddle: Play to the first sound | 1.9 s | 0.3 s | 2.8 s | 0.4 s |
 | MiniMIDI: Play to the first sound | 5.3 s | 2.7 s | 8.0 s | 4.1 s |
+| Winamp: Play to the first sound, `DEMO.MID` (5 KB) | 21 s | 1.7 s | 32 s | 2.7 s |
+| Winamp: the same, a song of 48 KB with 14 tracks | 71 s | 3.4 s | 109 s | 5.1 s |
 
-Mini Piano was quick already: 0.06 s from the key to the sound at 7.16 MHz, before and now. One wait is
-left as it was: Winamp's MIDI driver works out the first seconds of a song before the first note, 21
-seconds for `DEMO.MID` at 7.16 MHz.
+The published Winamp gave up on that last song after 26 seconds of music, even at 7.16 MHz: the
+driver could not keep up. Now it plays to the end at 4.77 MHz. Mini Piano was quick already: 0.06 s
+from the key to the sound at 7.16 MHz, before and now.
+
+## The MIDI driver
+
+Why was it so slow? It read the whole file once in pieces of 64 bytes to check it. Then it worked out up
+to 1,024 sound states, often most of the song, before it played the first one. It had to: a state cost
+up to 15 ms of a 7.16 MHz 8088, a busy song needs up to 100 of them per second, and the interrupt that
+plays them took another 3 ms each. The long wait only hid that the computer was too slow for it.
+
+The driver in the folder [MIDI](MIDI) makes the same sound with a fraction of the work:
+
+* A song is checked track by track, straight through, and read in one go if there is memory for it.
+* Events go from the file directly into the synthesizer. The queue in `MIDICLK.DLL` is only for the
+  programs that play live.
+* The synthesizer computes a voice only when something about it has changed, and leaves out states that
+  nobody could tell from the one before.
+* The interrupt sends the chip only what has changed, and takes about a third of the time.
+* The first three seconds are ready before the first note. Winamp then uses idle time to build up a
+  reserve of more than 20 seconds.
+
+The instruments are untouched: both sound banks are the ones of
+[libtandy](https://github.com/astrobleem/libtandy), and `CHECK.PY` below fails if they ever differ.
+
+It also corrects two faults. A song whose first event came 1 to 7 ms after its start stopped at once with
+an error. And when Windows was too busy to prepare more music, the song ended with "The song could not go
+on"; now it pauses and goes on where it stopped.
 
 ## Older kits
 
 [BEATSFX, TWXT2, PITEXPR and EFFECTS](../../../docs/DOWNLOADS.MD) are unchanged and stay available.
-Songs, effects and scores go both ways. No other sound driver is needed: launchers, sound DLLs and
-`MIDIMAP.DRV` are the published files, byte for byte.
+Songs, effects and scores go both ways. The launchers, `MIDIMAP.DRV` and Setup are the published files,
+byte for byte. `RAWCLK.DLL`, `MIDICLK.DLL` and `MCITNDY.DLL` are new and work with them; the ones in the
+older kits stay as they are.
 
 ## How it is built
 
-The windows are new; the music is not. Every engine file is compiled from the place that owns it
-([list](BUILD.PY)) and is not copied here. The speed comes from [PANEL.C](PANEL.C): no child
+The windows and the MIDI driver are new; the music is not. Every other engine file is compiled from the
+place that owns it ([list](BUILD.PY)) and is not copied here. The speed comes from [PANEL.C](PANEL.C): no child
 windows, every button is a one-color picture kept in memory and shown with a single BitBlt, and one
 small thing is drawn at a time, after the sound has been served.
 
@@ -80,11 +109,17 @@ python3 -B src/win30/STUDIO/BUILD.PY --toolchain TOOLS --watcom OW19 --lock EMU.
 python3 -B src/win30/STUDIO/BUILD.PY ... --test --out NEWDIR2      programs that check themselves
 python3 -B src/win30/STUDIO/PACK.PY --build NEWDIR --out STUDIO.ZIP
 python3 -B src/win30/STUDIO/PACK.PY --verify                       needs only Python
+python3 -B src/win30/STUDIO/MIDI/BENCH/CHECK.PY --toolchain TOOLS --lock EMU.LOCK --out NEWDIR3
 ```
+
+The last one is for work on the MIDI driver. It builds the published driver and this one as DOS programs
+and compares them on hundreds of made-up songs, damaged files and random live calls, down to the moment
+at which every tone changes. Its `BENCH.EXE` also tells how long opening, starting and playing a song
+takes on an 8088.
 
 `TOOLS` is a folder with Microsoft C 6, LINK4, MASM and the Windows 3.0 DDK includes; `OW19` is Open
 Watcom 1.9, for its resource compiler. `MKFONT.PY` makes the small letters, `MKICON.PY` the icons and
 `MKDEMO.PY` the demo tune.
 
-Mini Piano is GPL-3.0-or-later, the panel, small font, dialogs, icons and demo tune are MIT, and the
-engines keep their notices: see [NOTICES.TXT](NOTICES.TXT).
+Mini Piano is GPL-3.0-or-later, the panel, small font, dialogs, icons, demo tune and MIDI driver are MIT,
+and the engines keep their notices: see [NOTICES.TXT](NOTICES.TXT).

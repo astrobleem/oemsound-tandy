@@ -15,6 +15,7 @@ These links cover source ownership, builds and measured validation.
 | Fiddle | [source/build notes](../src/win30/FIDDLE/BUILD.MD) |
 | Effects Lab | [compiler/export/build notes](../src/win30/EFFECTS/BUILD.MD), [validation](../src/win30/EFFECTS/VALIDATE.MD) |
 | Sound Studio: new windows for all seven programs | [build, tests and packer](../src/win30/STUDIO/README.MD#how-it-is-built), [native test record](../src/win30/STUDIO/NATIVE.MD) |
+| Its faster MIDI driver | [what changed](../src/win30/STUDIO/README.MD#the-midi-driver), [source](../src/win30/STUDIO/MIDI), [comparison with the published one](../src/win30/STUDIO/MIDI/BENCH/CHECK.PY) |
 | Native DOS installer | [Setup interface and build](../src/win30/SETUP/README.MD) |
 
 Read [AGENTS.md](../AGENTS.md) before changing source. Use licensed period

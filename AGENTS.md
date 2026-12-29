@@ -19,6 +19,10 @@ build instructions; root `BUILD.BAT` builds only the legacy DOS PSG test.
   SMF behavior. Coordinate focused vendor/mirror updates, not wholesale
   replacement with the older standalone core. Packaged source snapshots
   are outputs, not independent places to design instrument behavior.
+- `src/win30/STUDIO/MIDI/` is the Studio kit's faster RAWCLK, MIDICLK and
+  MCITNDY; its Winamp goes from the file straight to RAWCLK. It must sound
+  exactly like the mirror: `MIDI/BENCH/CHECK.PY` compares the two. Bank
+  changes still start in libtandy and reach the mirror first.
 - Preserve Default and Chamber exactly. Host A/B auditions use identical
   notes/events and gain; tuning needs user direction. Explicit MD/MCI bank
   setters select the bank;

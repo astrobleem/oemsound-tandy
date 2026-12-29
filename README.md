@@ -21,8 +21,9 @@ become a little music workstation, all through one shared Windows sound driver.
 ## New: the Sound Studio
 
 All seven programs in one folder, with one new look: **Beats Lab, Effects Lab, Winamp, MML Fiddle,
-Mini Piano, JoyMIDI and MiniMIDI**. Same sound engine, new windows that draw much faster and
-fit every Windows XT screen from 160x200 to 640x200, in 2, 4 and 16 colors.
+Mini Piano, JoyMIDI and MiniMIDI**. The same sound, with new windows that draw much faster and
+fit every Windows XT screen from 160x200 to 640x200, in 2, 4 and 16 colors. Winamp starts a MIDI
+song in seconds instead of half a minute or more.
 
 <p align="center">
   <img src="docs/SHOTS/STUDIO/BEATS.PNG" width="400" alt="The new Beats Lab playing Effects groove in five colors">

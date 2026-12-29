@@ -15,7 +15,7 @@ The programs were the ones in `artifacts/win30/STUDIO.ZIP`. Their sizes, checksu
 | Memory | 640 KB, no EMS, XMS or UMB |
 | DOS and Windows | IBM PC DOS 3.20, Windows 3.00 in real mode |
 | Screen | The Windows XT drivers for 160x200x16, 320x200x16, 320x200x4, 640x200x4 and 640x200x2; Windows XT Start as the shell |
-| Sound | The published `SOUND.DRV`, launchers, `RAWCLK.DLL`, `MIDICLK.DLL`, `MCITNDY.DLL` and `MIDIMAP.DRV` |
+| Sound | The published `SOUND.DRV`, launchers and `MIDIMAP.DRV`; `RAWCLK.DLL`, `MIDICLK.DLL` and `MCITNDY.DLL` of this kit |
 
 IBM PC DOS 3.20 always takes the timer interrupt for itself, and the launchers refuse that. A 15-byte test
 program gave the interrupt back to the ROM. Tandy's own MS-DOS does not need this.
@@ -46,6 +46,28 @@ left.
 Beats Lab's engine files are compiled for size now instead of without optimization. The first 1,500 output
 bursts of each of the six demos give the same checksum either way.
 
+## The new MIDI driver against the published one
+
+[CHECK.PY](MIDI/BENCH/CHECK.PY) builds both as DOS programs, with stand-ins for Windows and a clock that is
+only a counter, and compares them. The reference is the published source with the two corrections that the
+script lists. Result on December 29, 2026:
+
+| | |
+| --- | --- |
+| 853 files opened, more than half of them broken or at a limit | the same ones refused, the same length and number of events |
+| 91 songs, with the speaker free and taken, in memory, in pieces and from disk | every one of about 80,000 changes of a tone, the noise or the speaker is there, at the same clock cycle |
+| 120 runs of random live calls to `MIDICLK.DLL`, 577,000 calls | the same answers, status blocks and 137,756 sound states |
+| 80 runs of random calls to `RAWCLK.DLL`, 865,000 calls | the same 952,355 bytes to the chip at the same times |
+
+24 songs were left without service for 40 seconds in the middle. All of them went on exactly where they had
+stopped.
+
+On genuine Windows 3.0, on the emulated 4.77 MHz machine below: a song of 48 KB with 14 tracks plays to its
+end in step with the 7.16 MHz recording. With menus, the Add dialog, minimizing and restoring from the fourth
+second on, Windows did not answer for up to 15 seconds at a time; the music paused once or a few times and
+went on. A song whose first event comes 5 ms after its start: the published kit plays 0.06 seconds of it and
+says "The song could not go on", this one plays it to the end.
+
 ## Played with keys and mouse
 
 Every program was started from the packed kit in every mode (35 sessions), with `GO` for Beats, Effects and
@@ -54,8 +76,9 @@ Winamp and from Windows for the others. Each played, drew correctly and closed. 
 
 ## Sound
 
-* Winamp, the same MIDI song, old player against new: the spectra match 0.983 and 0.992. The old player
-  against itself: 0.986.
+* Winamp, all of `DEMO.MID` on the emulated 8088, published kit against this one: the spectra match 0.950 at
+  4.77 and 0.934 at 7.16 MHz, without any shift in time. The published one against itself at the other
+  speed: 0.947. The noise is never the same twice.
 * A small MOD and a compressed VGM (VGZ), made for the test, play too, and the next song follows by itself.
 * Winamp's recording is digital silence while it is paused and after it is stopped.
 * MiniMIDI plays all 66 lead notes of `DEMO.MID`, 8 of 10 within about 50 ms of their place. Windows' own

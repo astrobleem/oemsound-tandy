@@ -4,8 +4,8 @@
   python3 -B src/win30/STUDIO/PACK.PY --build DIR --out NEW.ZIP     DIR is the --out folder of BUILD.PY
   python3 -B src/win30/STUDIO/PACK.PY --verify [ZIP]                artifacts/win30/STUDIO.ZIP when no name is given
 
-Launchers, sound DLLs, the instrument driver, Setup and the old example files are the published
-bytes: they are read from the pinned kits in artifacts/win30. The check needs only Python.
+Launchers, the instrument driver, Setup and the old example files are the published bytes: they are
+read from the pinned kits in artifacts/win30. The check needs only Python.
 """
 from pathlib import Path
 import argparse
@@ -26,9 +26,9 @@ KITS = {
     'PITEXPR': '295c064bb140e20058469d8348b5e02443922d4a6e5d839eb62be76cae5e7be7',
 }
 PUBLISHED = {
-    'BEATSFX': '''BTSTART.EXE FXSTART.EXE RAWCLK.DLL MIDIMAP.DRV TBRIDGE.EXE RESERVE.COM TWSETUP.EXE FXGROOVE.BTS FXPLAY.H
+    'BEATSFX': '''BTSTART.EXE FXSTART.EXE MIDIMAP.DRV TBRIDGE.EXE RESERVE.COM TWSETUP.EXE FXGROOVE.BTS FXPLAY.H
                   COIN.FXP COINSP.FXP LASER.FXP LASERSP.FXP BOOM.FXP BOOMSP.FXP JUMP.FXP JUMPSP.FXP BLIP.FXP BLIPSP.FXP''',
-    'TWXT2': 'TPLAY.EXE MCITNDY.DLL MIDICLK.DLL STREAM.MID SHORT.VGM PLUCK.TND CHIME.SND',
+    'TWXT2': 'TPLAY.EXE STREAM.MID SHORT.VGM PLUCK.TND CHIME.SND',
     'PITEXPR': '''STARTER.BTS POCKET.BTS LOWRIDER.BTS NIGHT.BTS FIVE.BTS
                   STARTER.MML POCKET.MML LOWRIDER.MML NIGHT.MML FIVE.MML''',
 }
@@ -105,14 +105,14 @@ def check(data):
     assert all(n.startswith('STUDIO/') for n in z.namelist())
     source = zipfile.ZipFile(io.BytesIO(kit.pop('SOURCE.ZIP')))
     record = json.loads(source.read('BUILD.JSN'))
-    programs = script('BUILD.PY').PROGRAMS
-    assert sorted(record) == sorted(programs), 'the kit holds other programs than BUILD.PY'
-    facts = script('BUILD.PY').facts
+    build = script('BUILD.PY')
+    assert sorted(record) == sorted([*build.PROGRAMS, *build.LIBRARIES]), 'the kit holds other programs than BUILD.PY'
+    facts = build.facts
     for name in record:
-        exe = kit.pop(name+'.EXE')
+        exe = kit.pop(record[name]['file'])
         assert dict(bytes=len(exe), sha256=sha(exe)) == record[name]['program'], name
         assert facts(exe) == {k: record[name][k] for k in ('heap', 'stack', 'segments')}, name
-        assert sum(s['bytes'] for s in record[name]['segments']) < 0x15000, name+' is too big for 640x200'
+        assert name in build.LIBRARIES or sum(s['bytes'] for s in record[name]['segments']) < 0x15000, name+' is too big for 640x200'
         for path, want in record[name]['sources'].items():
             here = (ROOT/path).read_bytes()
             here = here if path.endswith('.ICO') else crlf(here)
@@ -143,14 +143,14 @@ def main():
     if a.verify:
         data = a.verify.read_bytes()
         record, kit = check(data)
-        print('PASS', a.verify.name, sha(data), len(record), 'programs,', len(kit), 'other files')
+        print('PASS', a.verify.name, sha(data), len(record), 'programs and drivers,', len(kit), 'other files')
         return
     if not a.build or not a.out:
         p.error('--build and --out, or --verify')
     record = json.loads((a.build/'BUILD.JSN').read_bytes())
     files = {**published()[0], **own(), 'SOURCE.ZIP': pack(sources(record))}
     for name in record:
-        files[name+'.EXE'] = (a.build/(name+'.EXE')).read_bytes()
+        files[record[name]['file']] = (a.build/record[name]['file']).read_bytes()
     data = pack(files, 'STUDIO/')
     check(data)
     with open(a.out, 'xb') as f:
