@@ -3,6 +3,7 @@
 static char testLog[512];                      /* small: at 640x200 every kilobyte counts */
 static unsigned testBytes;
 static int testStage, failures;
+#include "TESTDISK.H"
 static DWORD testAt;
 static WORD heldAt;
 
@@ -83,6 +84,7 @@ static void testSong(void)
     static BPAT kept;
     FXPATCH fx;
     char path[144];
+    DWORD sum;
     RECT r;
     int i, l, fits = 1;
 
@@ -99,6 +101,16 @@ static void testSong(void)
     setFile("NATIVE.BTS");
     named = 1;
     check("save", saveSong(0) && !dirty);
+    strcpy(path, file);
+    sum = fileSum(path);
+    pat.tempo += 10;
+    dirty = 1;
+    check("the disk is full", fillDisk());
+    check("a failed save says so", !saveSong(0) && dirty);
+    freeDisk();
+    check("and keeps the old file", sum && fileSum(path) == sum);
+    pat = kept;
+    check("with room again it saves", saveSong(0) && !dirty && fileSum(path) == sum);
     go(4, 0);
     pitch(1);
     check("pitch up changes lane 5", (int)pat.note[4][0] == (int)kept.note[4][0] + 1 && dirty);

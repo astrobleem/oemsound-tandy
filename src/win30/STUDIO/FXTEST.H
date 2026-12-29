@@ -4,6 +4,7 @@
 static char testLog[3072];
 static unsigned testBytes;
 static int testStage, failures;
+#include "TESTDISK.H"
 static DWORD testAt;
 static WORD heldAt;
 
@@ -46,6 +47,7 @@ static void testPatch(void)
 {
     static FXPATCH kept;
     char path[144];
+    DWORD sum;
     RECT r;
     int i, fits = 1, v;
 
@@ -78,6 +80,16 @@ static void testPatch(void)
     strcat(file, "NATIVE.FXP");
     named = 1;
     check("save", savePatch(0) && !dirty);
+    strcpy(path, file);
+    sum = fileSum(path);
+    patch.v[FX_PITCH] = 300;
+    dirty = 1;
+    check("the disk is full", fillDisk());
+    check("a failed save says so", !savePatch(0) && dirty);
+    freeDisk();
+    check("and keeps the old file", sum && fileSum(path) == sum);
+    patch = kept;
+    check("with room again it saves", savePatch(0) && !dirty && fileSum(path) == sum);
     patch.v[FX_PITCH] = 200;
     strcpy(path, file);
     check("open brings the effect back", openPatch(path) && !memcmp(&patch, &kept, sizeof patch));

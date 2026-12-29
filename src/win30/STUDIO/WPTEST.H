@@ -3,6 +3,7 @@
 static char testLog[3072];
 static unsigned testBytes;
 static int testStage, failures;
+#include "TESTDISK.H"
 static DWORD testAt, testPlace;
 
 static void check(char *what, int okay)
@@ -43,6 +44,48 @@ static DWORD place(void)
         return RawPosition();
     st.item = MC_POSITION;
     return device && !command(device, MC_STATUS, MC_ITEM, (DWORD)(LPVOID)&st) ? st.result : 0L;
+}
+
+/* The list must survive a disk that is full, and a power cut between the two renames. */
+static void testSaving(void)
+{
+    static char list[144], spare[144], temp[144];
+    char song[128];
+    DWORD sum;
+    int i, count = songs.count;
+
+    strcpy(list, directory);
+    strcat(list, "WINAMP.M3U");
+    strcpy(spare, directory);
+    strcat(spare, "WINAMP.$BK");
+    strcpy(temp, directory);
+    strcat(temp, "WINAMP.$$$");
+    listChanged = 1;
+    check("the list is saved", saveList() && !listChanged);
+    sum = fileSum(list);
+    /* The new list needs more room than the old one gives back. */
+    for (i = 0; songs.count < PLL_CAPACITY && i < 40; i++) {
+        memset(song, 'X', 120);
+        wsprintf(song + 110, "\\S%d.MID", i);
+        memcpy(song, "C:\\", 3);
+        PLLAdd(&songs, song);
+    }
+    listChanged = 1;
+    check("the disk is full", fillDisk());
+    check("a failed save says so", !saveList() && listChanged);
+    check("and keeps the old list", sum && fileSum(list) == sum);
+    check("and leaves nothing behind", !fileSum(temp) && !fileSum(spare));
+    freeDisk();
+    check("with room again the new list is saved", saveList() && !listChanged && fileSum(list) && fileSum(list) != sum);
+    check("without leftovers", !fileSum(temp) && !fileSum(spare));
+    while ((int)songs.count > count)
+        PLLRemove(&songs, songs.count - 1, rows);
+    listChanged = 1;
+    check("and the old one again", saveList() && fileSum(list) == sum);
+    rename(list, spare);
+    PLLClear(&songs);
+    loadList();
+    check("an interrupted save is repaired", (int)songs.count == count && fileSum(list) == sum && !fileSum(spare));
 }
 
 static void testEnd(void)
@@ -142,6 +185,10 @@ static void testTick(void)
         break;
     case 14:
         check("stop is silent", !playing && !chip(1) && !device);
+        testSaving();
+        InvalidateRect(win, NULL, 0);
+        UpdateWindow(win);
+        check("the display is painted before its title", !PnGet(IDC_GLASS)->dirty && PnGet(IDC_NAME)->dirty);
         listChanged = 1;
         PostMessage(win, WM_CLOSE, 0, 0L);
         break;

@@ -466,6 +466,13 @@ static void removeSong(void)
 
 /* The list is a plain M3U text beside the program. A name without a folder means the folder of the
  * program, so that the whole kit can move. */
+static void listFile(char *path, char *extension)
+{
+    strcpy(path, directory);
+    strcat(path, "WINAMP.");
+    strcat(path, extension);
+}
+
 static void loadList(void)
 {
     HFILE f;
@@ -473,8 +480,12 @@ static void loadList(void)
     char path[144], line[144];
     int n, i, k = 0, home = strlen(directory);
 
-    strcpy(path, directory);
-    strcat(path, "WINAMP.M3U");
+    listFile(path, "M3U");
+    if (access(path, 0)) {                      /* saving was interrupted between two names */
+        listFile(line, "$BK");
+        if (!access(line, 0) && rename(line, path))
+            strcpy(path, line);
+    }
     f = _lopen(path, OF_READ);
     if (f == HFILE_ERROR)
         return;
@@ -495,33 +506,61 @@ static void loadList(void)
     _lclose(f);
 }
 
-static void saveList(void)
+/* 1 when the file holds the list. The new list is complete on the disk before anything happens to the
+ * old one, which goes last: a full disk or a power cut never costs both. */
+static int saveList(void)
 {
     HFILE f;
-    char path[144];
-    int i, bad = 0, n;
+    char path[144], temp[144], old[144];
+    int i, bad = 0, n, exists;
     char *p;
 
     if (!listChanged)
-        return;
-    strcpy(path, directory);
-    strcat(path, "WINAMP.M3U");
-    f = _lcreat(path, 0);
+        return 1;
+    listFile(path, "M3U");
+    listFile(temp, "$$$");
+    listFile(old, "$BK");
+    exists = !access(path, 0);
+    if (exists && access(path, 2))              /* write protected on purpose */
+        return 0;
+    f = _lcreat(temp, 0);
     if (f == HFILE_ERROR)
-        return;
-    for (i = 0; i < (int)songs.count; i++) {
+        return 0;
+    for (i = 0; i < (int)songs.count && !bad; i++) {
         p = (char *)PLLGet(&songs, i);
         n = strlen(directory);
         if (!strncmp(p, directory, n) && !strchr(p + n, '\\'))
             p += n;
         wsprintf(text, "%s\r\n", (LPSTR)p);
         n = strlen(text);
-        bad |= (int)_lwrite(f, text, n) != n;
+        bad = (int)_lwrite(f, text, n) != n;
     }
-    _lclose(f);
-    if (bad)
-        remove(path);
+    if (_lclose(f) == HFILE_ERROR)
+        bad = 1;
+    if (!bad && exists) {
+        remove(old);                            /* left over: the list itself is there */
+        bad = rename(path, old);
+    }
+    if (bad) {
+        remove(temp);
+        return 0;
+    }
+    if (rename(temp, path)) {
+        if (exists)
+            rename(old, path);
+        remove(temp);
+        return 0;
+    }
+    remove(old);
     listChanged = 0;
+    return 1;
+}
+
+/* Leaving: 0 if the list could not be saved and the user wants to do something about it */
+static int listDone(void)
+{
+    return saveList() || box(instance, win, "The song list could not be saved. Check space and write protection. Leave anyway? The old list stays.",
+                             TITLE, BOX_YESNO) == IDYES;
 }
 
 /* ---- meters and progress -------------------------------------------------- */
@@ -844,28 +883,30 @@ LONG FAR PASCAL WndProc(HWND w, unsigned m, WORD a, LONG b)
         return 0;
     case WM_PAINT:
         BeginPaint(w, &ps);
-        PnMark(&ps.rcPaint);
-        if (ps.rcPaint.top < 40)
+        if (ps.rcPaint.top < 40) {              /* the glass lies under all of the display */
             levelsGone = barGone = sayWaits = 1;
+            ps.rcPaint.left = ps.rcPaint.top = 0;
+            ps.rcPaint.right = 32767;
+            if (ps.rcPaint.bottom < 40)
+                ps.rcPaint.bottom = 40;
+        }
+        PnMark(&ps.rcPaint);
         EndPaint(w, &ps);
+        PnNow(IDC_GLASS);                       /* first, or it would wipe out the title */
         return 0;
     case WM_QUERYENDSESSION:
-        if (closeSong())
-            return 0;
-        saveList();
-        return 1;
+        return listDone() && !closeSong();
     case WM_ENDSESSION:
         if (a)
             closeSong();
         return 0;
     case WM_CLOSE:
-        if (closeSong())
+        if (!listDone() || closeSong())
             return 0;
         DestroyWindow(w);
         return 0;
     case WM_DESTROY:
         KillTimer(w, 1);
-        saveList();
         win = NULL;
         PnStop();
         PostQuitMessage(0);

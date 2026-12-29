@@ -3,6 +3,7 @@
 static char testLog[3072];
 static unsigned testBytes;
 static int testStage, failures;
+#include "TESTDISK.H"
 static DWORD testAt;
 
 static void check(char *what, int okay)
@@ -46,7 +47,7 @@ static void testTick(void)
     static int busy;
     static char five[] = "MML3\r\n[A]\r\nC2\r\n[B]\r\nE2\r\n[C]\r\nG2\r\n[N]\r\nN38/4 R4\r\n[P]\r\nC8 C8 D4\r\n";
     static char path[144];
-    DWORD now = GetTickCount();
+    DWORD now = GetTickCount(), sum;
 
     if (busy)
         return;
@@ -63,6 +64,13 @@ static void testTick(void)
         GetWindowText(editor, source, sizeof source);
         check("every letter came back", !strcmp(source, demo));
         check("save again over the old file", saveScore(0) && openScore(path));
+        sum = fileSum(path);
+        setText("[A]\r\nR4\r\n");
+        dirty = 1;
+        check("the disk is full", fillDisk());
+        check("a failed save says so", !saveScore(0) && dirty);
+        freeDisk();
+        check("and keeps the old file", sum && fileSum(path) == sum && openScore(path));
         choosePart(1);
         check("part B", selected == 1);
         choosePart(3);

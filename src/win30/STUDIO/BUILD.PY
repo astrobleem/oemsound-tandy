@@ -28,19 +28,19 @@ SHARED = ['PANEL.C', 'PANEL.H', 'MINIFONT.H', 'BOX.H', 'FILEBOX.H']
 CLOCK = [(WINLIB, 'TIMECLK.H'), (WINLIB, 'TCBURST.H'), (WINLIB, 'TCXBASS.H'), (WINLIB, 'PITLINK.H')]
 # name: (files of this folder, files that others own)
 PROGRAMS = {
-    'BEATS': (['BEATS.C', 'BEATS.RH', 'BTTEST.H'],
+    'BEATS': (['BEATS.C', 'BEATS.RH', 'BTTEST.H', 'TESTDISK.H'],
               [('src/win30/BEATLAB', n) for n in ('BEATPAT.C', 'BEATPAT.H', 'BEATEXP.C', 'BEATEXP.H', 'BEATPLAY.C', 'BEATPLAY.H',
                                                   'INSTR.C', 'INSTR.H', 'MIDIAPI.H', 'PERIODS.H')] +
               [('src/win30/EFFECTS', 'FXCORE.C'), ('src/win30/EFFECTS', 'FXCORE.H'), (WINLIB, 'FXMERGE.C'), (WINLIB, 'FXMERGE.H')] + CLOCK),
-    'EFFECTS': (['EFFECTS.C', 'EFFECTS.RH', 'FXTEST.H'],
+    'EFFECTS': (['EFFECTS.C', 'EFFECTS.RH', 'FXTEST.H', 'TESTDISK.H'],
                 [('src/win30/EFFECTS', 'FXCORE.C'), ('src/win30/EFFECTS', 'FXCORE.H')] + CLOCK),
-    'MINIPLAY': (['MINIPLAY.C', 'MINIPLAY.RH', 'WPTEST.H'],
+    'MINIPLAY': (['MINIPLAY.C', 'MINIPLAY.RH', 'WPTEST.H', 'TESTDISK.H'],
                  [('src/win30/PLAYER', n) for n in ('LWAUDIO.H', 'MCIAPI.H', 'RAWAPP.C', 'RAWAPP.H', 'RAWFILE.C', 'RAWFILE.H', 'FMTAPP.C',
                                                     'FMTAPP.H', 'FMTCORE.C', 'FMTCORE.H', 'VGM.C', 'VGM.H', 'VGMGRP.C', 'VGMGRP.H', 'MODPLAY.C',
                                                     'MODPLAY.H', 'GUNZIP.C', 'GUNZIP.H', 'PLLIST.C', 'PLLIST.H', 'TCBURST.H', 'TIMECLK.H')]),
     'MINIPIAN': (['MINIPIAN.C', 'MINIPIAN.RH', 'PITEST.H'],
                  [(PIT+'/PIANO', 'PIANO.C'), (PIT+'/PIANO', 'PIANO.H'), (PIT+'/PIANO', 'MIDIAPI.H'), (PIT+'/JOYMIDI', 'PITCLNT.H')]),
-    'MMLFIDL': (['MMLFIDL.C', 'MMLFIDL.RH', 'MFTEST.H'],
+    'MMLFIDL': (['MMLFIDL.C', 'MMLFIDL.RH', 'MFTEST.H', 'TESTDISK.H'],
                 [('src/win30/FIDDLE', n) for n in ('MMLCORE.C', 'MMLCORE.H', 'MIDIAPI.H')]),
     'JOYMIDI': (['JOYMIDI.C', 'JOYMIDI.RH', 'JMTEST.H'],
                 [(PIT+'/JOYMIDI', n) for n in ('JMCORE.C', 'JMCORE.H', 'JOYCORE.C', 'JOYCORE.H', 'JOYCAP.ASM', 'MIDIAPI.H', 'PITCLNT.H')]),

@@ -27,10 +27,10 @@ buttons and asks the real sound driver what is on.
 
 | Program | Checks | Passed in |
 | --- | ---: | --- |
-| Beats Lab | 53 | 160x200x16, 320x200x16, 320x200x4, 640x200x4 |
-| Effects Lab | 37 | all five modes |
-| Winamp | 19 | all five modes |
-| MML Fiddle | 21 | all five modes |
+| Beats Lab | 57 | 160x200x16, 320x200x16, 320x200x4, 640x200x4 |
+| Effects Lab | 41 | all five modes |
+| Winamp | 29 | all five modes |
+| MML Fiddle | 24 | all five modes |
 | Mini Piano | 24 | all five modes |
 | JoyMIDI | 38 | all five modes |
 | MiniMIDI | 26 | all five modes |
@@ -40,8 +40,13 @@ there. The program itself fits and was played there, as in every other mode.
 
 What the checks cover: play, pause, stop and Esc; another program that has the sound; a driver that fails
 in the middle; leaving the window while it plays; closing while it plays; damaged, missing and oversized
-files; saving, and that a failed save keeps the old file; every program ends with no voice on and no owner
-left.
+files; saving; every program ends with no voice on and no owner left.
+
+Beats, Effects, Winamp and Fiddle also save while the disk is full: a file takes every free byte of it
+([TESTDISK.H](TESTDISK.H)). Each has to report the failure, keep the old file byte for byte, and save again
+once there is room. Winamp must leave no temporary file behind and must repair a save that was interrupted
+between its two renames. Its first version failed this test: it emptied `WINAMP.M3U` before writing and
+deleted it when the disk was full.
 
 Beats Lab's engine files are compiled for size now instead of without optimization. The first 1,500 output
 bursts of each of the six demos give the same checksum either way.
