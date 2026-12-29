@@ -383,7 +383,7 @@ static int isBlack(int i)
 {
     int k;
     for (k = 0; k < 5; k++)
-        if (black[k] == i)
+        if ((int)black[k] == i)
             return k + 1;
     return 0;
 }
@@ -478,7 +478,7 @@ static void layout(HWND w)
     for (i = 0; i < PI_KEYS; i++) {
         s[0] = cap[i];
         b = isBlack(i);
-        for (x = 0; !b && white[x] != i; x++)
+        for (x = 0; !b && (int)white[x] != i; x++)
             ;
         if (b)
             PnAdd(KEYCAP(i), kx + after[b - 1] * ww - bw / 2 + 3 * u, ky + bh - 18, bw - 6 * u, 13, S_LABEL | S_FIXED, K_TEXT, pnColors >= 16 ? K_WELL : K_BACK, s, F_CELL);

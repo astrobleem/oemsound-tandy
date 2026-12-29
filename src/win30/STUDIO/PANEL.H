@@ -56,5 +56,4 @@ void PnTile(HDC dc, int x, int y, int w, int h, int style, int ink, int paper, c
 void PnLine(HDC dc, int x, int y, int w, int h, int ink, int paper, char *text);
 void PnFill(HDC dc, int x, int y, int w, int h, int color);
 void PnFrame(HDC dc, int x, int y, int w, int h, int color);
-void PnIcon(HDC dc, int x, int y, WORD *icon);  /* the minimized program */
 #endif

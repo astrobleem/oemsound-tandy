@@ -18,6 +18,7 @@ typedef struct { char text[PN_TEXT]; int w, h, x, y; BYTE style; } TILE;
 static HWND win;
 static PNCTL *ctl;
 static int ctls, ctlRoom, down = -1, inside;
+static PNCTL *found, *drawn;                    /* where the last search and the last drawing ended */
 static HDC sheet;
 static HBITMAP sheetMap, oldMap;
 static TILE tile[TILES];
@@ -44,7 +45,7 @@ int PnStart(HWND w, PNCTL *list, int room)
     int i;
 
     win = w;
-    ctl = list;
+    ctl = found = drawn = list;
     ctlRoom = room;
     ctls = tiles = shelfX = shelfY = shelfH = 0;
     pnW = GetSystemMetrics(SM_CXSCREEN);
@@ -369,12 +370,19 @@ int PnAdd(int id, int x, int y, int w, int h, int style, int ink, int paper, cha
     return 1;
 }
 
+/* Programs ask in the order in which they added the controls, so the search goes on where the last
+ * one ended. Pointers, because an index into the table is a multiplication: 25 microseconds. */
 PNCTL *PnGet(int id)
 {
     int i;
-    for (i = 0; i < ctls; i++)
-        if (ctl[i].id == id)
-            return &ctl[i];
+    PNCTL *c = found, *end = ctl + ctls;
+
+    for (i = ctls; i > 0; i--) {
+        if (c->id == id)
+            return found = c;
+        if (++c == end)
+            c = ctl;
+    }
     return NULL;
 }
 
@@ -421,9 +429,9 @@ void PnMark(RECT *a)
 
 int PnWaiting(void)
 {
-    int i;
-    for (i = 0; i < ctls; i++)
-        if (ctl[i].dirty)
+    PNCTL *c = ctl, *end = ctl + ctls;
+    for (; c < end; c++)
+        if (c->dirty)
             return 1;
     return 0;
 }
@@ -460,15 +468,17 @@ void PnNow(int id)
 
 int PnDraw(void)
 {
-    static int next;                            /* go round, so that nothing waits forever */
     int i;
+    PNCTL *c, *end = ctl + ctls;
+
     if (!win)
         return 0;
-    for (i = 0; i < ctls; i++) {
-        if (next >= ctls)
-            next = 0;
-        if (ctl[next++].dirty) {
-            show(&ctl[next - 1], down == next - 1 && inside);
+    for (i = ctls; i > 0; i--) {                /* go round, so that nothing waits forever */
+        c = drawn;
+        if (++drawn == end)
+            drawn = ctl;
+        if (c->dirty) {
+            show(c, down >= 0 && inside && c == ctl + down);
             return 1;
         }
     }

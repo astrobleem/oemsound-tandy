@@ -41,6 +41,8 @@ PROGRAMS = {
                  [(PIT+'/PIANO', 'PIANO.C'), (PIT+'/PIANO', 'PIANO.H'), (PIT+'/PIANO', 'MIDIAPI.H'), (PIT+'/JOYMIDI', 'PITCLNT.H')]),
     'MMLFIDL': (['MMLFIDL.C', 'MMLFIDL.RH', 'MFTEST.H'],
                 [('src/win30/FIDDLE', n) for n in ('MMLCORE.C', 'MMLCORE.H', 'MIDIAPI.H')]),
+    'JOYMIDI': (['JOYMIDI.C', 'JOYMIDI.RH', 'JMTEST.H'],
+                [(PIT+'/JOYMIDI', n) for n in ('JMCORE.C', 'JMCORE.H', 'JOYCORE.C', 'JOYCORE.H', 'JOYCAP.ASM', 'MIDIAPI.H', 'PITCLNT.H')]),
 }
 CONFIG = """[sdl]
 output=surface
