@@ -39,6 +39,8 @@ PROGRAMS = {
                                                     'MODPLAY.H', 'GUNZIP.C', 'GUNZIP.H', 'PLLIST.C', 'PLLIST.H', 'TCBURST.H', 'TIMECLK.H')]),
     'MINIPIAN': (['MINIPIAN.C', 'MINIPIAN.RH', 'PITEST.H'],
                  [(PIT+'/PIANO', 'PIANO.C'), (PIT+'/PIANO', 'PIANO.H'), (PIT+'/PIANO', 'MIDIAPI.H'), (PIT+'/JOYMIDI', 'PITCLNT.H')]),
+    'MMLFIDL': (['MMLFIDL.C', 'MMLFIDL.RH', 'MFTEST.H'],
+                [('src/win30/FIDDLE', n) for n in ('MMLCORE.C', 'MMLCORE.H', 'MIDIAPI.H')]),
 }
 CONFIG = """[sdl]
 output=surface
