@@ -27,10 +27,11 @@ typedef WORD (FAR PASCAL *BANKSET)(WORD, WORD);
 typedef WORD (FAR PASCAL *PUMP)(void);
 static CMD command;
 static BANKSET setBank;
-static PUMP midiPump;
+static PUMP midiPump, midiIdle;             /* the second one uses spare time */
+static WORD spare;                          /* it has not said no yet */
 
 static HINSTANCE instance;
-static HMODULE module;
+static HMODULE module, held;
 static HWND win;
 static PLLModel songs;
 static PNCTL list[48];
@@ -66,6 +67,20 @@ static void showStatus(void)
     PnLine(dc, sayX, sayY, sayW, sayH, K_LIT, K_WELL, status);
     ReleaseDC(win, dc);
     sayWaits = 0;
+}
+
+/* Every kind of song needs the clock. Windows moves half its memory around to load it, which takes
+   1.6 seconds on an 8088: do it once, as soon as the window stands. */
+static void hold(void)
+{
+    char path[144];
+
+    held = 1;
+    strcpy(path, directory);
+    strcat(path, "RAWCLK.DLL");
+    held = LoadLibrary(path);
+    if (!held)
+        held = 1;
 }
 
 static char *leaf(const char *path)
@@ -176,8 +191,7 @@ static int start(int i)
     now = i;
     second = 0xffff;
     clock(0);
-    /* the MIDI driver works out the first seconds before the first note: 20 seconds on an 8088 */
-    say(isType(path, ".MID") ? "Preparing, please wait" : "Opening");
+    say("Opening");
     show();
     PnNow(IDC_GLASS);
     PnNow(IDC_NAME);
@@ -292,8 +306,10 @@ static void service(void)
             finished();
         else if (r != 1)
             ended("Windows was too busy: sound released");
-    } else if (midiPump)
+    } else if (midiPump) {
         midiPump();
+        spare = midiIdle != 0;
+    }
 }
 
 static void pauseSong(void)
@@ -863,6 +879,7 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
     WNDCLASS wc;
     HWND w;
     MSG g;
+    DWORD drawn = 0;
     int i, n;
 
     if (previous) {
@@ -895,6 +912,7 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
     if (module >= 32) {
         command = (CMD)GetProcAddress(module, (LPSTR)701L);
         midiPump = (PUMP)GetProcAddress(module, (LPSTR)900L);
+        midiIdle = (PUMP)GetProcAddress(module, (LPSTR)906L);
         setBank = (BANKSET)GetProcAddress(module, (LPSTR)905L);
     }
     if (module < 32 || !command || !setBank) {
@@ -935,6 +953,8 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
         w = NULL;
     if (!w) {
         MessageBox(NULL, trouble, TITLE, MB_OK | MB_ICONEXCLAMATION);
+        if (held >= 32)
+            FreeLibrary(held);
         FreeLibrary(module);
         return 1;
     }
@@ -944,10 +964,22 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
         PostMessage(w, WM_COMMAND, IDM_PLAY, 0L);
     for (;;) {
         if (win && !IsIconic(win) && !opening && (PnWaiting() || sayWaits)) {
-            if (!PeekMessage(&g, NULL, 0, 0, PM_REMOVE)) {
+            /* A busy song keeps a slow computer in timer messages: the window gets its turn too. */
+            if (GetTickCount() - drawn >= 165UL || !PeekMessage(&g, NULL, 0, 0, PM_REMOVE)) {
+                drawn = GetTickCount();
                 service();
                 if (!PnDraw())
                     showStatus();
+                if (!held && !PnWaiting() && !sayWaits)
+                    hold();
+                continue;
+            }
+            if (g.message == WM_QUIT)
+                break;
+        } else if (spare && playing && !opening) {
+            /* nothing to draw and nothing to answer: prepare some more music */
+            if (!PeekMessage(&g, NULL, 0, 0, PM_REMOVE)) {
+                spare = midiIdle();
                 continue;
             }
             if (g.message == WM_QUIT)
@@ -961,6 +993,8 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
 #ifdef SELFTEST
     testEnd();
 #endif
+    if (held >= 32)
+        FreeLibrary(held);
     FreeLibrary(module);
     return 0;
 }
