@@ -176,7 +176,8 @@ static int start(int i)
     now = i;
     second = 0xffff;
     clock(0);
-    say("Opening");
+    /* the MIDI driver works out the first seconds before the first note: 20 seconds on an 8088 */
+    say(isType(path, ".MID") ? "Preparing, please wait" : "Opening");
     show();
     PnNow(IDC_GLASS);
     PnNow(IDC_NAME);

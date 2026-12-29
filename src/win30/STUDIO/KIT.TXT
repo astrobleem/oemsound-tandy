@@ -56,6 +56,8 @@ GOOD TO KNOW
 * GO says "IRQ0 has an unrecognized owner": another program holds the timer.
   IBM PC DOS 3.x does this itself. Use the MS-DOS of your Tandy, or start
   without programs that hook the timer.
+* Winamp works out the first seconds of a MIDI song before the first note.
+  On an 8088 that takes a while. MiniMIDI starts the same file sooner.
 * A program does not appear: Windows has too little free memory. Close other
   programs. Beats Lab needs the most, about 80 KB in one piece.
 * SOURCE.ZIP holds the source code. You do not need it to make music.
