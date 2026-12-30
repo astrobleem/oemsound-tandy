@@ -1,6 +1,9 @@
 # Downloads
 
-For the full authoring suite, start with **[BEATSFX.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/BEATSFX.ZIP)**:
+**New: [STUDIO.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP)**, all seven programs in one folder with a new, much faster look for
+every Windows XT screen. [Guide and pictures](../src/win30/STUDIO/README.MD).
+
+For the earlier authoring suite, start with **[BEATSFX.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/BEATSFX.ZIP)**:
 current Beats Lab, Effects Lab and MML Fiddle, with shared Setup and source.
 
 For just the driver and music player, choose **[TWSETUP.EXE — native DOS Setup](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/TWSETUP.EXE)**.
@@ -9,6 +12,7 @@ It installs the shared Windows sound driver, Winamp and the required helpers.
 
 | Download | What you get |
 | --- | --- |
+| [STUDIO.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/STUDIO.ZIP) | The Sound Studio: Beats Lab, Effects Lab, Winamp, Fiddle, Mini Piano, JoyMIDI and MiniMIDI with new windows, a demo tune, shared Setup and source. Extract `STUDIO`, then `GO` from DOS lists the programs. |
 | [TWSETUP.EXE](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/TWSETUP.EXE) | The self-contained DOS installer. Run `TWSETUP`, then `C:\WINAMP\GO`. |
 | [TWXT2.ZIP](https://github.com/astrobleem/oemdisplay-tandy/releases/download/windows-xt/TWXT2.ZIP) | The same driver/player as an expanded kit, with original example songs and source. Extract `TWXT2` and run its `SETUP.EXE`. |
 | [BEATSFX.ZIP](https://raw.githubusercontent.com/astrobleem/oemsound-tandy/main/artifacts/win30/BEATSFX.ZIP) | Beats Lab with Effects Lab patch import, per-step FX and embedded songs, plus Effects Lab, Fiddle, shared Setup and source. Extract `BEATSFX`, run its `TWSETUP`, then `GO` from DOS. |

@@ -1,0 +1,67 @@
+TANDY SOUND STUDIO
+==================
+Seven music programs for Windows 3.0 (real mode) on a Tandy 1000 EX or HX.
+They fit every Windows XT screen: 160, 320 and 640 pixels, 2, 4 and 16 colors.
+
+START
+-----
+1. Copy the whole STUDIO folder to the Tandy, for example to C:\STUDIO.
+   Keep its files together.
+2. If this computer has no Tandy sound driver yet, leave Windows and run
+   TWSETUP in this folder, once.
+3. From DOS, in this folder:
+
+     GO BEATS       Beats Lab       make a loop
+     GO EFFECTS     Effects Lab     make a sound effect
+     GO WINAMP      Winamp          MIDI, VGM, VGZ, MOD, TND and SND songs
+
+   If Windows is not in C:\WINDOWS: GO BEATS C:\WIN30
+4. In Windows, with File, Run:
+
+     C:\STUDIO\MMLFIDL.EXE    MML Fiddle    write music as text
+     C:\STUDIO\MINIPIAN.EXE   Mini Piano    play with keys or mouse
+     C:\STUDIO\JOYMIDI.EXE    JoyMIDI       play with a joystick
+     C:\STUDIO\MINIMIDI.EXE   MiniMIDI      see what a MIDI file plays
+
+F1 shows the keys in every program. Esc is always silence.
+Only one program can have the sound: stop one before you play the other.
+
+BEATS LAB   Arrows move, Space sets a step, + and - change the note, F5 plays.
+   Click or drag over the grid. M silences a row, D changes the demo,
+   V shows the song as MML text, Ctrl+Z takes back.
+EFFECTS LAB   Up and Down choose, Left and Right change, F5 plays. 1 to 5 are
+   the presets. The picture shows pitch and loudness of the sound.
+   Beats Lab opens the .FXP files that you save here.
+WINAMP   Enter plays, Space pauses, Left and Right change the song, Ins adds
+   one song or a whole folder, R repeats, B changes the MIDI sounds. The
+   list is kept in WINAMP.M3U. The first time it holds the songs of this kit.
+MML FIDDLE   F5 plays the text, F1 explains the words. It opens the .MML files
+   that Beats Lab exports. F3 switches the PC speaker on for part P.
+MINI PIANO   A S D F G H J K are the white keys, W E T Y U the black ones.
+   Left and Right change the octave, Up and Down the sound, R records,
+   P plays the tape, F3 adds the PC speaker as a fourth voice.
+JOYMIDI   Push the stick around its edge, let go, press its button: ready.
+   Sideways is the note, up is louder. S repeats the set-up, F6 changes the
+   sound, F7 the scale. No joystick? Arrows and Space, or the mouse.
+MINIMIDI   Space plays and pauses, Left and Right move 10 seconds. Click a
+   channel to switch it off; the right button plays it alone. The bottom row
+   shows which notes the three tones, the noise and the speaker play.
+
+GOOD TO KNOW
+------------
+* Coming from an older sound kit? Leave Windows once before you start this one,
+  so that Windows does not go on with the older sound files.
+* Songs, effects and scores of the older kits open here, and the other way
+  round. The older kits are not changed and still work.
+* GO says "IRQ0 has an unrecognized owner": another program holds the timer.
+  IBM PC DOS 3.x does this itself. Use the MS-DOS of your Tandy, or start
+  without programs that hook the timer.
+* Winamp has a new MIDI driver: a song starts after two to five seconds, not
+  after half a minute or more. While Windows is busy with itself for very
+  long, the music can pause, and then goes on.
+* A program does not appear: Windows has too little free memory. Close other
+  programs. Beats Lab needs the most, about 80 KB in one piece.
+* SOURCE.ZIP holds the source code. You do not need it to make music.
+
+Licenses: LICENSE.TXT and NOTICES.TXT.
+https://github.com/astrobleem/oemsound-tandy

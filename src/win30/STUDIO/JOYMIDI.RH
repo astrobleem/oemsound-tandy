@@ -1,0 +1,13 @@
+#define IDM_START 101
+#define IDM_SETUP 102
+#define IDM_PORT 103
+#define IDM_SPEAKER 104
+#define IDM_SOUND 105
+#define IDM_MUTE 106
+#define IDM_KEYS 107
+#define IDM_ABOUT 108
+#define IDM_EXIT 109
+#define IDM_SCALE 140
+#define IDC_NOTE 200
+#define IDC_SOUND 201
+#define IDC_SCALE 202

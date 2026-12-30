@@ -1,0 +1,13 @@
+#define IDM_LOWER 101
+#define IDM_HIGHER 102
+#define IDM_LASTSOUND 103
+#define IDM_NEXTSOUND 104
+#define IDM_SPEAKER 105
+#define IDM_RECORD 106
+#define IDM_REPLAY 107
+#define IDM_STOP 108
+#define IDM_KEYS 109
+#define IDM_ABOUT 110
+#define IDM_EXIT 111
+#define IDC_OCTAVE 200
+#define IDC_SOUND 201

@@ -1,0 +1,29 @@
+#include "JOYMIDI.RH"
+JOY ICON JOYMIDI.ICO
+JOY MENU
+BEGIN
+ POPUP "&Play"
+ BEGIN
+  MENUITEM "&Start or mute\tEnter", IDM_START
+  MENUITEM "Set &up the stick\tS", IDM_SETUP
+  MENUITEM "The other stic&k\tJ", IDM_PORT
+  MENUITEM "PC s&peaker\tF3", IDM_SPEAKER
+  MENUITEM SEPARATOR
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Sound"
+ BEGIN
+  MENUITEM "&Next sound\tF6", IDM_SOUND
+  MENUITEM SEPARATOR
+  MENUITEM "&All notes", IDM_SCALE
+  MENUITEM "&Major scale", IDM_SCALE+1
+  MENUITEM "M&inor scale", IDM_SCALE+2
+  MENUITEM "&Five notes", IDM_SCALE+3
+  MENUITEM "&Blues", IDM_SCALE+4
+ END
+ POPUP "&Help"
+ BEGIN
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "&About", IDM_ABOUT
+ END
+END

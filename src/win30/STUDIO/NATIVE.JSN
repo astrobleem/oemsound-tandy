@@ -1,0 +1,341 @@
+{
+ "bench": {
+  "output": [
+   "853 files opened in memory: 0 differ",
+   "853 files opened from disk: 0 differ",
+   "853 files opened in pieces: 0 differ",
+   "91 songs, speaker free: 19825 changes of the sound, 0 songs differ; 0 not played to the end, 0 by the published driver",
+   "91 songs, speaker taken: 20239 changes of the sound, 0 songs differ; 0 not played to the end, 0 by the published driver",
+   "91 songs, Chamber, from disk: 19721 changes of the sound, 0 songs differ; 0 not played to the end, 0 by the published driver",
+   "91 songs, in pieces: 19825 changes of the sound, 0 songs differ; 0 not played to the end, 0 by the published driver",
+   "25 songs without service for 40 seconds, in memory: 0 did not go on as they should; 13 given up by the published driver",
+   "25 songs without service for 40 seconds, from disk: 0 did not go on as they should; 13 given up by the published driver",
+   "LIVE: 576839 calls, 137756 states, 0 of 120 runs differ",
+   "CLOCK: 865376 calls, 952355 bytes, 0 of 80 runs differ",
+   "PASS"
+  ],
+  "sources": {
+   "src/win30/STUDIO/MIDI/BENCH/BENCH.C": "7895491592eb5aed042ef7d1103407d37d0bd3249cf74b36cea6838c4133c9e7",
+   "src/win30/STUDIO/MIDI/BENCH/CHECK.PY": "3cf0bc6f62fd0e02e0c98074b5c2efe4600bca7731a0437dc828d24e3159674b",
+   "src/win30/STUDIO/MIDI/BENCH/CLOCK.C": "dbb724fb2b250f9390273faa1a0fba57795f60d95f82fdba5af15fa282298cdb",
+   "src/win30/STUDIO/MIDI/BENCH/LIVE.C": "09e9e50e3518081a33e769ddfd97fc02336e9c2d058c1eb2cc6d7a867cf6384a",
+   "src/win30/STUDIO/MIDI/BENCH/SHIM.C": "5cb3925250ad0574b2e59e98046b831aab6f9e63f71777aa3d81f36bf48bac02",
+   "src/win30/STUDIO/MIDI/BENCH/SONGS.PY": "63b59c9367a89046a5dcd1157bcf6872a40f96230e4b1a7fccbe32d303bfcec4"
+  }
+ },
+ "programs": {
+  "BEATS": {
+   "modes": {
+    "160x200x16": {
+     "checks": 57,
+     "log": "f7984f97a4e5ef67b14c9c7fbbd0849ee7080a48d1ff756dd249b05159f444cf"
+    },
+    "320x200x16": {
+     "checks": 57,
+     "log": "f7984f97a4e5ef67b14c9c7fbbd0849ee7080a48d1ff756dd249b05159f444cf"
+    },
+    "320x200x4": {
+     "checks": 57,
+     "log": "f7984f97a4e5ef67b14c9c7fbbd0849ee7080a48d1ff756dd249b05159f444cf"
+    },
+    "640x200x4": {
+     "checks": 57,
+     "log": "f7984f97a4e5ef67b14c9c7fbbd0849ee7080a48d1ff756dd249b05159f444cf"
+    }
+   },
+   "test_build": "33bab0e973f59e8d9c39d7ad57252e55a41b6feeed94a230491fb6986ba34a93"
+  },
+  "EFFECTS": {
+   "modes": {
+    "160x200x16": {
+     "checks": 41,
+     "log": "0a9369924d7af2538733f6d96b467dfc73814532c27593dd8713397d9131700b"
+    },
+    "320x200x16": {
+     "checks": 41,
+     "log": "0a9369924d7af2538733f6d96b467dfc73814532c27593dd8713397d9131700b"
+    },
+    "320x200x4": {
+     "checks": 41,
+     "log": "0a9369924d7af2538733f6d96b467dfc73814532c27593dd8713397d9131700b"
+    },
+    "640x200x2": {
+     "checks": 41,
+     "log": "0a9369924d7af2538733f6d96b467dfc73814532c27593dd8713397d9131700b"
+    },
+    "640x200x4": {
+     "checks": 41,
+     "log": "0a9369924d7af2538733f6d96b467dfc73814532c27593dd8713397d9131700b"
+    }
+   },
+   "test_build": "61fffea8aff639680a10e069a3d6fd8ddb376fcf1b16d7d32707f3c27906fd8d"
+  },
+  "JOYMIDI": {
+   "modes": {
+    "160x200x16": {
+     "checks": 38,
+     "log": "41061e28a9215e94582f97bc3da94a9d073ffd2b7c79da0868c474bb85b293ff"
+    },
+    "320x200x16": {
+     "checks": 38,
+     "log": "41061e28a9215e94582f97bc3da94a9d073ffd2b7c79da0868c474bb85b293ff"
+    },
+    "320x200x4": {
+     "checks": 38,
+     "log": "41061e28a9215e94582f97bc3da94a9d073ffd2b7c79da0868c474bb85b293ff"
+    },
+    "640x200x2": {
+     "checks": 38,
+     "log": "41061e28a9215e94582f97bc3da94a9d073ffd2b7c79da0868c474bb85b293ff"
+    },
+    "640x200x4": {
+     "checks": 38,
+     "log": "41061e28a9215e94582f97bc3da94a9d073ffd2b7c79da0868c474bb85b293ff"
+    }
+   },
+   "test_build": "1a6df8d6252576a6cea10ded98b91ae2e3f075e08b84d0e399007fa9485e946e"
+  },
+  "MINIMIDI": {
+   "modes": {
+    "160x200x16": {
+     "checks": 28,
+     "log": "3763dc980e5cfab6c3d3ee1acc6dd2b32008238673f76762110749f8a0b6e77b"
+    },
+    "320x200x16": {
+     "checks": 28,
+     "log": "3763dc980e5cfab6c3d3ee1acc6dd2b32008238673f76762110749f8a0b6e77b"
+    },
+    "320x200x4": {
+     "checks": 28,
+     "log": "3763dc980e5cfab6c3d3ee1acc6dd2b32008238673f76762110749f8a0b6e77b"
+    },
+    "640x200x2": {
+     "checks": 28,
+     "log": "3763dc980e5cfab6c3d3ee1acc6dd2b32008238673f76762110749f8a0b6e77b"
+    },
+    "640x200x4": {
+     "checks": 28,
+     "log": "3763dc980e5cfab6c3d3ee1acc6dd2b32008238673f76762110749f8a0b6e77b"
+    }
+   },
+   "test_build": "9d86a512911ba838e70f4e1034697fcb21843693844eb8bc70a38449438b3ab6"
+  },
+  "MINIPIAN": {
+   "modes": {
+    "160x200x16": {
+     "checks": 24,
+     "log": "9415d5203a265dcc277b5c9160d2e3623d73779964ce2f20bc757c437375d285"
+    },
+    "320x200x16": {
+     "checks": 24,
+     "log": "9415d5203a265dcc277b5c9160d2e3623d73779964ce2f20bc757c437375d285"
+    },
+    "320x200x4": {
+     "checks": 24,
+     "log": "9415d5203a265dcc277b5c9160d2e3623d73779964ce2f20bc757c437375d285"
+    },
+    "640x200x2": {
+     "checks": 24,
+     "log": "9415d5203a265dcc277b5c9160d2e3623d73779964ce2f20bc757c437375d285"
+    },
+    "640x200x4": {
+     "checks": 24,
+     "log": "9415d5203a265dcc277b5c9160d2e3623d73779964ce2f20bc757c437375d285"
+    }
+   },
+   "test_build": "4a934194306b19ffb759bb79b2818e9a49215ca1a5fa7fc4d36fc7f43149d36b"
+  },
+  "MINIPLAY": {
+   "modes": {
+    "160x200x16": {
+     "checks": 36,
+     "log": "4da753643568971670cee7e1648a210eeaa0ea93d93ff4a6bb10dc2bf6e6b350"
+    },
+    "320x200x16": {
+     "checks": 36,
+     "log": "4da753643568971670cee7e1648a210eeaa0ea93d93ff4a6bb10dc2bf6e6b350"
+    },
+    "320x200x4": {
+     "checks": 36,
+     "log": "4da753643568971670cee7e1648a210eeaa0ea93d93ff4a6bb10dc2bf6e6b350"
+    },
+    "640x200x2": {
+     "checks": 36,
+     "log": "4da753643568971670cee7e1648a210eeaa0ea93d93ff4a6bb10dc2bf6e6b350"
+    },
+    "640x200x4": {
+     "checks": 36,
+     "log": "4da753643568971670cee7e1648a210eeaa0ea93d93ff4a6bb10dc2bf6e6b350"
+    }
+   },
+   "test_build": "14c2d0bf8ea4b70b9cc733c013a9c9117f3f5b6f5fb02c4cba57420396cd43ab"
+  },
+  "MMLFIDL": {
+   "modes": {
+    "160x200x16": {
+     "checks": 25,
+     "log": "ac91054a1eae37c492c2aec284986caa645df6e3f5d274801474274080dd9d38"
+    },
+    "320x200x16": {
+     "checks": 25,
+     "log": "ac91054a1eae37c492c2aec284986caa645df6e3f5d274801474274080dd9d38"
+    },
+    "320x200x4": {
+     "checks": 25,
+     "log": "ac91054a1eae37c492c2aec284986caa645df6e3f5d274801474274080dd9d38"
+    },
+    "640x200x2": {
+     "checks": 25,
+     "log": "ac91054a1eae37c492c2aec284986caa645df6e3f5d274801474274080dd9d38"
+    },
+    "640x200x4": {
+     "checks": 25,
+     "log": "ac91054a1eae37c492c2aec284986caa645df6e3f5d274801474274080dd9d38"
+    }
+   },
+   "test_build": "b87ae1b0cb6e00dd1ce1e35bcda0675f3d4f37eaa1cf246155cdfd536ff16d1f"
+  }
+ },
+ "sources": {
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/JOYMIDI/JMCORE.C": "6d8256d7dd3deff7f415c1719a1203748e719a0a37072c66c05bb07c399171e3",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/JOYMIDI/JMCORE.H": "fbab94b242bbf53d81091365cc068c45549c85ecc0cdd4b2df66a5decbe8c4ac",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/JOYMIDI/JOYCAP.ASM": "ec3bb4f96e7b29cbdc1813cb90c1db693077579ead346005fc6adddebf506423",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/JOYMIDI/JOYCORE.C": "6342c3339ad3ac341425fae2744a5a0790efc3eea48ab1a925047ae2afc7ebae",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/JOYMIDI/JOYCORE.H": "cbbbb094f860c0adbaed9a1e78fc2edcc9fd8b59a1e5dd58351b87be8286e804",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/JOYMIDI/MIDIAPI.H": "cd1ce132c0efd52d3ce3d72be577b89cf340ea100966a8a58ebc782aad1d78b8",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/JOYMIDI/PITCLNT.H": "8f71a90fb675293eed3fc36eaccc1cef9bc5fb8922fb7621554003394d38eede",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/MINIMIDI/MIDIAPI.H": "cd1ce132c0efd52d3ce3d72be577b89cf340ea100966a8a58ebc782aad1d78b8",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/MINIMIDI/SMF.C": "f6486bdec7eea05750b6d480babb3ca937335b6dea7b47ee2b22e56e70b0e31f",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/MINIMIDI/SMF.H": "684a06aaf2a3797aafffb7dd771375001ca65248ca064cf026ab4ee59d6289b8",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/PIANO/MIDIAPI.H": "060b9858318f24daf3b3c4a088a9695d4cf7fce9652e0f3b9fead750436ed76a",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/PIANO/PIANO.C": "0bd6a64043521cab621060f3c48666bdb954985b677321feccdc73fe1d4ff551",
+  "experimental/PITPUBLIC/PITEXPR/SOURCE/PIANO/PIANO.H": "092fb929979bf3a43136f6cf9f0649630345f94829a7ae0ce4d0f1455fb4016f",
+  "experimental/WINLIB30/SOURCE/CLOCK.ASM": "89c5d1d9ecadea50bb50ec53ca67c11e7b084bc721e3cc02b825a82e7db40c77",
+  "experimental/WINLIB30/SOURCE/ENTRY.ASM": "fe93a74ff44bcc487f8a02f58ed31f3d0a48ebf5aecab7ddc34e95f7a5617246",
+  "experimental/WINLIB30/SOURCE/FXMERGE.C": "cd4bb236a5bf935027b321dbc4bed399edcfe2e4a22acc8ffb8c5c931e4cd5f1",
+  "experimental/WINLIB30/SOURCE/FXMERGE.H": "a9a8e0d58e2b2c4c7f7319aca31fe84d37380fffd9460f292c54a95be247ebcd",
+  "experimental/WINLIB30/SOURCE/LTMATH.H": "15164238a5c74b0311752872a46ebe56161feda5f77b68cfc2dfd0e24e119f02",
+  "experimental/WINLIB30/SOURCE/LTPBASE.H": "5b7d46083bf4b761bdd1bebbf238436e16a97f26ce85fccabc897e5c83ade4c6",
+  "experimental/WINLIB30/SOURCE/MCIAPI.H": "3cbd927242189dbe29652e036d30dbf394bf2ff0978528d1a5e07e2c1f88458c",
+  "experimental/WINLIB30/SOURCE/MDAPI.H": "79d94058236c324b48b2a7b948fa57f98cf9f25d84dec1fcce8c4d480c05d629",
+  "experimental/WINLIB30/SOURCE/MIDICLK.DEF": "7e092282af274d171eae2cb27189c11b29c77345abc0dcb5c02c14532c75d66b",
+  "experimental/WINLIB30/SOURCE/MIDIMSG.H": "4eb8e78a83846bf625ebc0f84a0da9b3469c4c1a0fc578f185b8f8cd4147d43c",
+  "experimental/WINLIB30/SOURCE/MIDISKIP.H": "6821fbeca7480dbefe43187acad236a12e9e8472b4a2a4f0a2a61ae56f88265f",
+  "experimental/WINLIB30/SOURCE/PERIODS.H": "5ae78d5167aae9ca223bcfb0855312f4d6669dc5f3c40ed398cab5c61f80df93",
+  "experimental/WINLIB30/SOURCE/PITLINK.H": "b6a9d41c5765b1b166caf0ff1aa7d83edfd2662a7b8f46d802bf08367b5cb452",
+  "experimental/WINLIB30/SOURCE/PITNOTES.H": "2ec6e70221ad49ffb71baec4b1c6798241d22a850f1289cf8d6108b7a6740840",
+  "experimental/WINLIB30/SOURCE/PSGOWN.H": "aaae2ff214e7737be79e7284a382648155cd4dee20ee168652b10b08b8cd31d5",
+  "experimental/WINLIB30/SOURCE/TCBURST.H": "d29b49a70b213e980b548e45bce2f72e8f4ab7c24d8ba28a6ed00264c0c3144e",
+  "experimental/WINLIB30/SOURCE/TCXBASS.H": "8ebcc407a7af1fc3166c92de5c3140fb9c82dfdf112573050bcd42b5cac274fe",
+  "experimental/WINLIB30/SOURCE/TIMECLK.DEF": "5b2036d25bf0b93812593fa2799d63e6a8fc72e9f7c497bb2bc55c0bf47eb9bd",
+  "experimental/WINLIB30/SOURCE/TIMECLK.H": "478d911587645d6d2acb2965dc7b78e8b6e3b67373e8a8a4933395398ff9d193",
+  "experimental/WINLIB30/SOURCE/TIMECLK.RSP": "7cf185d31975aa07874d61bcdd2f33f183f2589194017484c82b7e01809e4fc1",
+  "experimental/WINLIB30/SOURCE/WINHOOK.ASM": "6e44cbcb0ce6eb2a29f039aaebd5dc6534ba76d5f1648780c5010b2ae94a3520",
+  "src/win30/BEATLAB/BEATEXP.C": "f253394856164c7b5715a245426912b6b9b304318f434e75a9b9777a0bc44ef4",
+  "src/win30/BEATLAB/BEATEXP.H": "0f6424e86b2586874697e98d6d7a453c270c1ffded965d9170974e228414a448",
+  "src/win30/BEATLAB/BEATPAT.C": "cc034fff63c7867a63140d39fb09c9a7ee809ca934e8c31a76ea259f06e6e180",
+  "src/win30/BEATLAB/BEATPAT.H": "b3ea8b98fc0c993eaf5e52a08591da8671994a681a0c078853542b580279ddd8",
+  "src/win30/BEATLAB/BEATPLAY.C": "543ce7ff24f6ce16f7b496cf1ca66dcb9ac524b2326b7b44e3566f2de9817ba1",
+  "src/win30/BEATLAB/BEATPLAY.H": "1f9427d125f7d2b5d3cef9287e9f3acc326bc77420f5da4abc219e1b92cb459d",
+  "src/win30/BEATLAB/INSTR.C": "f9fec1667a81344a1f61a723e42e75cea3741252f7e7c1affd5da8bde7304044",
+  "src/win30/BEATLAB/INSTR.H": "6ea84c39964467052b62d5707ea3b5a95f9bae1f73f60f7904e8adcb26804c05",
+  "src/win30/BEATLAB/MIDIAPI.H": "4762805fff7e9b3846aa72892b4c94cfb5528975dc420b4e295f957d34933536",
+  "src/win30/BEATLAB/PERIODS.H": "4fbb8b010c03e768909093494f6549f4781f6e80c13984b0592a8305ea5a513e",
+  "src/win30/EFFECTS/FXCORE.C": "08001faafdf5a0213a66729ace12c997042b2c2346d0ea97cbc8dd35110a9a5c",
+  "src/win30/EFFECTS/FXCORE.H": "94870ade8ce0d264744975060ee22b21f7079748c505f1021fa32f06f5403d54",
+  "src/win30/FIDDLE/MIDIAPI.H": "4762805fff7e9b3846aa72892b4c94cfb5528975dc420b4e295f957d34933536",
+  "src/win30/FIDDLE/MMLCORE.C": "5f3da29fd9568e727e944607e9775af97a200db414ff1c6a60c0bfa99e21bd00",
+  "src/win30/FIDDLE/MMLCORE.H": "8bbfa5df610ec6e023cb9f74b2b2e9c8a4224fbfad59fc114d7a6b673c6b0758",
+  "src/win30/PLAYER/FMTAPP.C": "5eb77351bfd8be324517e1d8bc755b1d8d1a1511bc441317f90e85ae1e0a7f7a",
+  "src/win30/PLAYER/FMTAPP.H": "dc20c07c1f3ae64d1c401bf3a437e68c3237971722e6916d96714532830f2b59",
+  "src/win30/PLAYER/FMTCORE.C": "f57ae416adc9399d497e71c5ddd9962a57bb50cdb8dbdfab8dd506c514f43dca",
+  "src/win30/PLAYER/FMTCORE.H": "c460b7947f37c9f2d38a9270d1fda64bfa73e8aa206b4f507c7052c458b32c71",
+  "src/win30/PLAYER/GUNZIP.C": "120761f212761b3fad874818e008e4bf8dcbf5ea30ce5dd2332cc0dbd7c98459",
+  "src/win30/PLAYER/GUNZIP.H": "35401d034e7aa739ca919d742592061789de9bbb1b5b04ed18dab064904615e1",
+  "src/win30/PLAYER/LWAUDIO.H": "ab8c170161d422703a3351e2e01bfbd20ff5d6fd1be364fc527571a96db833ab",
+  "src/win30/PLAYER/MCIAPI.H": "3cbd927242189dbe29652e036d30dbf394bf2ff0978528d1a5e07e2c1f88458c",
+  "src/win30/PLAYER/MODPLAY.C": "572f86bdf66166600b2c4e0fe164beb138bf30072437c695f4f16a04d3a7e2c5",
+  "src/win30/PLAYER/MODPLAY.H": "a2625886331461a236b48854632543176e85c0104e4cbd4c26ffd0c38da6d06e",
+  "src/win30/PLAYER/PLLIST.C": "6bc4b08b7a398901efabd31c76cff77b5df74f876250911d52c1d2594326ac68",
+  "src/win30/PLAYER/PLLIST.H": "6a9cc747bad4e78dc338ffa7d641c04b6147b9054dc4770d38fb8ab635d02e95",
+  "src/win30/PLAYER/RAWAPP.C": "9828c2136196c7c21da36a8ed25862aeedf17e2b9ff42ed517c48a17fe9c0483",
+  "src/win30/PLAYER/RAWAPP.H": "d9aaac4b291096c374b3bd19fde729ddb4ec647e9e6b86286b75a6495a93aba4",
+  "src/win30/PLAYER/RAWFILE.C": "8537e7f056b3846e8048cb8580c1ad3019ec40282f96a529a8f6b3800facec38",
+  "src/win30/PLAYER/RAWFILE.H": "8f2ce291ff665df9cf7495770bca544a55a78b7c953a21be03eaa9ee64b47148",
+  "src/win30/PLAYER/TCBURST.H": "7249a5885cfde8afe0c3c405ac129d92ee3b654a65923f49ceff8f295bb57776",
+  "src/win30/PLAYER/TIMECLK.H": "478d911587645d6d2acb2965dc7b78e8b6e3b67373e8a8a4933395398ff9d193",
+  "src/win30/PLAYER/VGM.C": "bc35a2f9413cee3eee236cd22891c269ffd0dda04ee323bd550e1c34bc667492",
+  "src/win30/PLAYER/VGM.H": "80cbb1b124be3d84f80496f9eef9fb107149037a05f2e9476942540ae520241b",
+  "src/win30/PLAYER/VGMGRP.C": "8f5a1a5363d0000fadf3129979080f1c08e6200c3d1aee87f6aa599e44a45332",
+  "src/win30/PLAYER/VGMGRP.H": "1ce7c610d19f2c478885eeb6abd65a7dfdab16a48481a7229be6a6208fc05bab",
+  "src/win30/STUDIO/BEATS.C": "f0c8757ffd0439990b38c9afdac1ae4e5d9b7b3b088088cd417cf26c12268977",
+  "src/win30/STUDIO/BEATS.DEF": "1fde439ee32caf724c94601855215b13cdd1209b58fd97ff05ecb60063b1b7d0",
+  "src/win30/STUDIO/BEATS.ICO": "4744324590e4c0ebd1a2bdbffd87e7aa84b0216f65d330b51493b32966e0f9a2",
+  "src/win30/STUDIO/BEATS.RC": "85b44d4023a7ed51092c772c81c1229b1dfc15e95cbb67e129e9b54fdf19209a",
+  "src/win30/STUDIO/BEATS.RH": "e2a49b950434b1ed58bf103c193add8c5435cca12809d717f650904812686382",
+  "src/win30/STUDIO/BEATS.RSP": "4635871fb21bcc8cfd221e7b74be7522b5133714cb4c025de7819e7093754bbd",
+  "src/win30/STUDIO/BOX.H": "30b0c6925b731f5c9dcaeefd483430318b5cc8ff1c0f484d61cd683ca9e2f1e6",
+  "src/win30/STUDIO/BTTEST.H": "baea980173bebe0604934731754d3d7170e02995dfb77d13d7086a1162a18e0b",
+  "src/win30/STUDIO/EFFECTS.C": "5914b642bf1e8378af507211a747ebf418c900b8680d51bd2da4319a154c0527",
+  "src/win30/STUDIO/EFFECTS.DEF": "1f331ad128665abe5d1481c108b9cea98369b9814500541ea48e914bfdbab5ee",
+  "src/win30/STUDIO/EFFECTS.ICO": "cbeccb34091fa1b7b36b7bce43eff740ac5be34d92123b63763eee07db3ffabe",
+  "src/win30/STUDIO/EFFECTS.RC": "f0a8834ee7a8e0359da417b85ca95e00bba53fa667a4035d7c5e684047f4fc2b",
+  "src/win30/STUDIO/EFFECTS.RH": "adba173a580008f362310f1ffa32c9508bc792ea972eb22d7204666b42d71898",
+  "src/win30/STUDIO/EFFECTS.RSP": "f7ba62a63ef30de6b7d9481367a02c5f8847a7fe22be9c62dfb216725b9ed60c",
+  "src/win30/STUDIO/FILEBOX.H": "e21608374e4011560da185ec27366ab5ecf65e323050e120ca9867b423bb0118",
+  "src/win30/STUDIO/FXTEST.H": "26a0147ae43b2fe49b557a73c32f9185e3bb57aab0f5785f585b2577280c6099",
+  "src/win30/STUDIO/JMTEST.H": "9fcd3422a2ca7f3b77b1d886743fb2015513f566a7dfdbab8facab71f7d067a9",
+  "src/win30/STUDIO/JOYMIDI.C": "f146886ccf75c2c505d99d3b4163968738ea3eb230ea179da3e4681228231a55",
+  "src/win30/STUDIO/JOYMIDI.DEF": "abd8371ec57058320eb2e6796531741e771c744cb2be2aa38ab2978adc66ab4d",
+  "src/win30/STUDIO/JOYMIDI.ICO": "647bae5dd844403dfe489e574e772220da1e25216a899a103bf7fe3856118c52",
+  "src/win30/STUDIO/JOYMIDI.RC": "21723d4d29b7e9246dbde32c9b1f3c845d3ab2137df8c87224ff96db79387ecc",
+  "src/win30/STUDIO/JOYMIDI.RH": "8de5f25838663acff57aa73d953122a637a8c0cc144d2133e98a753cb8968672",
+  "src/win30/STUDIO/JOYMIDI.RSP": "3cd01f41af0805d1792702a289646c4d2b8cc19d77590cfbac6f39f52f0c35ed",
+  "src/win30/STUDIO/LISTLINE.H": "e6352089dc02f48cd3ddd0615ef00a23475008be0775d1052211d30431f8aea2",
+  "src/win30/STUDIO/MFTEST.H": "ac6d6e1ae071be364178a23f96aa2825c707a41a4b8a681ed69ea17a51e6ecce",
+  "src/win30/STUDIO/MIDI/MCITNDY.C": "48d91e2265055a974ff498c4b8543a2b523c31c23fd8e780274be5c65c1f70c4",
+  "src/win30/STUDIO/MIDI/MCITNDY.DEF": "6926f0bb284eb75364a910f7ca6314bd2bf266f5ae950dee7229c8e15a18390d",
+  "src/win30/STUDIO/MIDI/MCITNDY.RSP": "14e6f188dd691206f70122cd6a3dcd881e794a62b8ff16ec29fe13054a47addb",
+  "src/win30/STUDIO/MIDI/MIDICLK.C": "39253c9f9f3f47b2b90398273c4d413149ddf43185c95c91df3427cfb3a2462a",
+  "src/win30/STUDIO/MIDI/MIDICLK.RSP": "c548c739ff40b0533517c8f23347af060a91d48da9dc3abf0239869aa798730b",
+  "src/win30/STUDIO/MIDI/MIDISYN.C": "5bc9774f63274788d9981f8214e6d0ab0dd32f841f635806a0d30983d97a6bf1",
+  "src/win30/STUDIO/MIDI/MIDISYN.H": "d212f44aabdb078468276db40149380026411ffd71e2826685dd68d5129482e0",
+  "src/win30/STUDIO/MIDI/SMF.C": "8a28f82c9ecec0f0f582775324895e15ba36cc41c2e758cb4dd183359acdc160",
+  "src/win30/STUDIO/MIDI/SMF.H": "ef87d3814378dafce8a66ac68bea4f45dbe072720b01b204c1a129d0835f4726",
+  "src/win30/STUDIO/MIDI/SONG.C": "8a3a3d527593ec586c0eb3d37e3983b06193d7c555ad20a6751f7f7b91357caf",
+  "src/win30/STUDIO/MIDI/SONG.H": "46ee93e7abd9ee202ec7a3b5eaf9405018ddb9d68806c20e70f5526b4058c061",
+  "src/win30/STUDIO/MIDI/TIMECLK.C": "edb7ca7fd5ac64648b09cc749b9fcd5d3d863c7af1ab571084c26f13cb94c44d",
+  "src/win30/STUDIO/MINIFONT.H": "8905be9551145444a5d2b22c7f8ba9d49ab16e57160b3b822835955c11607ca5",
+  "src/win30/STUDIO/MINIMIDI.C": "9a3b9d8b4cc4598b4c87ffb90fac07bc06b5058d805d100a1a16b875cb6b67db",
+  "src/win30/STUDIO/MINIMIDI.DEF": "fc3da21eb4f5b736cc953fc5256abc8956fbd283949dba5ed6e6d5030e178e37",
+  "src/win30/STUDIO/MINIMIDI.ICO": "45acf93de3283e6fa4ce3c8d13944c0916c856c268aa5177be8514f2aaf0ff3c",
+  "src/win30/STUDIO/MINIMIDI.RC": "f879211d11d9a6ef590d573b82f6da5f65d320bb302b650b8f14b2f6b1145887",
+  "src/win30/STUDIO/MINIMIDI.RH": "c371aa5fdb63a639b367c490e7dcbce76cec8e356f8dfd3a4a8541e421dbe354",
+  "src/win30/STUDIO/MINIMIDI.RSP": "f3767a6e2288ccf7674970973fde556183ecabcfd579ae00b881c4fb81229f23",
+  "src/win30/STUDIO/MINIPIAN.C": "c8f3a3cc4abee1f1b441367f699705380710125fc4f00417e9ee5e09226f2907",
+  "src/win30/STUDIO/MINIPIAN.DEF": "ac1bc04127c0d859a48b86b37183660839648d87d772342c1825d0b6f9eb82f9",
+  "src/win30/STUDIO/MINIPIAN.ICO": "f2f68656ab1a1a9561a79038448ab232174d2deb029b6bec26115a6b3d4c5fac",
+  "src/win30/STUDIO/MINIPIAN.RC": "9d3c46c841c59c977fe4ad850e5f389e3d156154c1bbcd44e98261be3b41cb1c",
+  "src/win30/STUDIO/MINIPIAN.RH": "e251972f2bcce2f5378665c24b32346624e1a700e0f1ea07c7b3bd0bdd303358",
+  "src/win30/STUDIO/MINIPIAN.RSP": "f7b739576f034d6e6e162efba2b0efa398c1e2d4e6d3a6d142d85346495399d7",
+  "src/win30/STUDIO/MINIPLAY.C": "fc89b41cd875e3c79e8db1d775306b9814a1630eeee782bda807e27421626f8d",
+  "src/win30/STUDIO/MINIPLAY.DEF": "73831554b2fa8bb2b7bdac7cd7a3455eafe8656fd387a14e734a2c1fb2906c77",
+  "src/win30/STUDIO/MINIPLAY.ICO": "94c4d1861def4750456c55ab0428bdf269a808bab77aa004725cc786520bd51b",
+  "src/win30/STUDIO/MINIPLAY.RC": "7bac10aa7d7378aa809e630d42cdf8879b4fc8d9331d52dfdcd7fce0b5a548cd",
+  "src/win30/STUDIO/MINIPLAY.RH": "61eba62f52fb7ac196ae6c8c91e9a8faab6685dcc9d7fbc9baf1c78177c6b195",
+  "src/win30/STUDIO/MINIPLAY.RSP": "edc72a11a6d58c514a80627e20d1e13b1c0b1039aa69bf8858181418a573bcb8",
+  "src/win30/STUDIO/MMLFIDL.C": "00ef482fb20bff3a10e476ac20e3ab4c00392162aab9223b2df3ab799ce743da",
+  "src/win30/STUDIO/MMLFIDL.DEF": "743f4c38b9db7297fdb72b64dfb053dd45a8dc1a249003bd7732cd12696861cd",
+  "src/win30/STUDIO/MMLFIDL.ICO": "90260a8e012932541aa45598cbfde009ce9e0669fee565fb760c00abf803b4ee",
+  "src/win30/STUDIO/MMLFIDL.RC": "96e8c2cd8bea9d734b4c938d3e089c7cb335eb2dddee0ff4e432296b396690f0",
+  "src/win30/STUDIO/MMLFIDL.RH": "d55e5eb07c14c12a3e311b14af310e70ebf9319da5909e961e15e59e37afbbbd",
+  "src/win30/STUDIO/MMLFIDL.RSP": "481e09ee3b3c16a50752c308bd67386a5ddd63d52671bf73a1feed6dc6427d8d",
+  "src/win30/STUDIO/MMTEST.H": "18c5f7b224f79654815375ee519ce3dd23c47dfc7acb57801f7ca6006e6a364f",
+  "src/win30/STUDIO/PANEL.C": "e214645ecb208e1f46bb2f259f867bebea337216de4125ddb4f1142584fb57ed",
+  "src/win30/STUDIO/PANEL.H": "300185bebcc8f015b82c068c75f47080f06e81916af48c821ea325b1b9f1d77b",
+  "src/win30/STUDIO/PITEST.H": "cae604ceb9f1548980707cbb044e4f35aed139b4551dbd4184084c39cbd45513",
+  "src/win30/STUDIO/TESTDISK.H": "13a048e929ac2ebe34326445496e64fae9c5c9bba4d0ccddae0b3b0dd469f08f",
+  "src/win30/STUDIO/WPTEST.H": "c5f9bd1bc3054c3c6671e52650017af9897b66cbab67372946ff34c58bb36eba",
+  "src/win30/STUDIO/WRAP.H": "99e59963554036bc5649ca4dc0cfb7f0e28d685bfa0651b1d2e302e3a5e3168b"
+ }
+}

@@ -1,0 +1,96 @@
+#include "BEATS.RH"
+BEATS ICON BEATS.ICO
+BEATS MENU
+BEGIN
+ POPUP "&File"
+ BEGIN
+  MENUITEM "&New\tCtrl+N", IDM_NEW
+  MENUITEM "&Open...\tCtrl+O", IDM_OPEN
+  MENUITEM "&Save\tCtrl+S", IDM_SAVE
+  MENUITEM "Save &as...", IDM_SAVEAS
+  MENUITEM SEPARATOR
+  MENUITEM "&Import effect...", IDM_IMPORT
+  MENUITEM "&Export MML...", IDM_EXPORT
+  MENUITEM SEPARATOR
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Edit"
+ BEGIN
+  MENUITEM "&Undo\tCtrl+Z", IDM_UNDO
+  MENUITEM "&Copy MML\tCtrl+C", IDM_COPY
+  MENUITEM SEPARATOR
+  MENUITEM "Note &up\t+", IDM_HIGHER
+  MENUITEM "Note &down\t-", IDM_LOWER
+  MENUITEM "&Remove note\tDel", IDM_REST
+  MENUITEM "Note or &effect\tE", IDM_EFFECT
+  MENUITEM SEPARATOR
+  MENUITEM "&MML text\tV", IDM_VIEW
+ END
+ POPUP "&Lane"
+ BEGIN
+  MENUITEM "Next &sound\tI", IDM_SOUND
+  MENUITEM "&Mute\tM", IDM_MUTE
+  MENUITEM "&Clear lane", IDM_CLEAR
+ END
+ POPUP "&Play"
+ BEGIN
+  MENUITEM "&Play or stop\tF5", IDM_PLAY
+  MENUITEM "P&ause\tF6", IDM_PAUSE
+  MENUITEM SEPARATOR
+  MENUITEM "&Slower\tPgDn", IDM_SLOWER
+  MENUITEM "&Faster\tPgUp", IDM_FASTER
+  MENUITEM "PC &speaker\tF3", IDM_SPEAKER
+ END
+ POPUP "&Demos"
+ BEGIN
+  MENUITEM "&1 Starter", 140
+  MENUITEM "&2 Pocket drums", 141
+  MENUITEM "&3 Lowrider lead", 142
+  MENUITEM "&4 Speaker bass", 143
+  MENUITEM "&5 Late-night keys", 144
+  MENUITEM "&6 Effects groove", 145
+ END
+ POPUP "&Help"
+ BEGIN
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "&About", IDM_ABOUT
+ END
+END
+SMALL MENU
+BEGIN
+ POPUP "&File"
+ BEGIN
+  MENUITEM "&New", IDM_NEW
+  MENUITEM "&Open...", IDM_OPEN
+  MENUITEM "&Save", IDM_SAVE
+  MENUITEM "Save &as...", IDM_SAVEAS
+  MENUITEM "&Import FX...", IDM_IMPORT
+  MENUITEM "&Export MML...", IDM_EXPORT
+  MENUITEM "&Copy MML", IDM_COPY
+  MENUITEM SEPARATOR
+  MENUITEM "&Keys\tF1", IDM_KEYS
+  MENUITEM "A&bout", IDM_ABOUT
+  MENUITEM "E&xit", IDM_EXIT
+ END
+ POPUP "&Edit"
+ BEGIN
+  MENUITEM "&Undo", IDM_UNDO
+  MENUITEM "Note &up\t+", IDM_HIGHER
+  MENUITEM "Note &down\t-", IDM_LOWER
+  MENUITEM "&Remove\tDel", IDM_REST
+  MENUITEM "&Effect\tE", IDM_EFFECT
+  MENUITEM SEPARATOR
+  MENUITEM "&Sound\tI", IDM_SOUND
+  MENUITEM "&Mute\tM", IDM_MUTE
+  MENUITEM "&Clear lane", IDM_CLEAR
+ END
+ POPUP "&Demo"
+ BEGIN
+  MENUITEM "&1 Starter", 140
+  MENUITEM "&2 Pocket", 141
+  MENUITEM "&3 Lowrider", 142
+  MENUITEM "&4 Speaker", 143
+  MENUITEM "&5 Night", 144
+  MENUITEM "&6 Effects", 145
+ END
+END
