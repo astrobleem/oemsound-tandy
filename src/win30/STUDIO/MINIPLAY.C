@@ -14,6 +14,7 @@
 #include "PANEL.H"
 #include "BOX.H"
 #include "FILEBOX.H"
+#include "LISTLINE.H"
 #include "MINIPLAY.RH"
 #define TITLE "Tandy Winamp"
 #define TYPES "MID;VGM;VGZ;MOD;TND;SND"
@@ -473,18 +474,24 @@ static void listFile(char *path, char *extension)
     strcat(path, extension);
 }
 
+static void listSong(void)
+{
+    if (!access(listText, 0))
+        PLLAdd(&songs, listText);
+}
+
 static void loadList(void)
 {
     HFILE f;
     static char buf[513];
-    char path[144], line[144];
-    int n, i, k = 0, home = strlen(directory);
+    char path[144], old[144];
+    int n, i;
 
     listFile(path, "M3U");
     if (access(path, 0)) {                      /* saving was interrupted between two names */
-        listFile(line, "$BK");
-        if (!access(line, 0) && rename(line, path))
-            strcpy(path, line);
+        listFile(old, "$BK");
+        if (!access(old, 0) && rename(old, path))
+            strcpy(path, old);
     }
     f = _lopen(path, OF_READ);
     if (f == HFILE_ERROR)
@@ -492,17 +499,10 @@ static void loadList(void)
     saved = 1;
     while ((n = (int)_lread(f, buf, 512)) > 0)
         for (i = 0; i < n; i++)
-            if (buf[i] == '\r' || buf[i] == '\n') {
-                line[k] = 0;
-                if (k && !strchr(line, '\\') && line[1] != ':' && k + home < 144) {
-                    memmove(line + home, line, k + 1);
-                    memcpy(line, directory, home);
-                }
-                if (k > 4 && line[0] != '#' && line[home] != '#' && !access(line, 0))
-                    PLLAdd(&songs, line);
-                k = 0;
-            } else if (k < 143)
-                line[k++] = buf[i];
+            if (listByte((BYTE)buf[i], directory))
+                listSong();
+    if (listByte(LIST_END, directory))          /* the last line may have no end */
+        listSong();
     _lclose(f);
 }
 
@@ -529,7 +529,7 @@ static int saveList(void)
     for (i = 0; i < (int)songs.count && !bad; i++) {
         p = (char *)PLLGet(&songs, i);
         n = strlen(directory);
-        if (!strncmp(p, directory, n) && !strchr(p + n, '\\'))
+        if (!strncmp(p, directory, n) && !strchr(p + n, '\\') && p[n] != '#')    /* a comment */
             p += n;
         wsprintf(text, "%s\r\n", (LPSTR)p);
         n = strlen(text);

@@ -6,6 +6,8 @@
      memory    0 plenty, 1 none (the song stays on disk), 2 little
      speaker   1: somebody else has it
      O         only open the song; a number: no service for 40 seconds from then
+   The last line tells how the song ended. "played to its end" needs the player's
+   own report of success, once, at the length of the song.
    Opens and plays a song through MCITNDY, with a service every 55 ms like the
    timer of Windows. The times are real ones from the timer chip: they count on
    an 8088 without the log. */
@@ -22,14 +24,14 @@ extern WORD FAR PASCAL MciPump(void), FAR PASCAL MciBank(WORD, WORD), FAR PASCAL
 extern void _cdecl Tick(void);
 extern void chipFlush(void);
 extern DWORD simCycles, states;
-extern WORD simPeriod, simLatch, simRunning, memory, speakerTaken;
+extern WORD simPeriod, simLatch, simRunning, memory, speakerTaken, notices, notice;
 extern int chipFile;
 #define SECOND 1193181UL
 #define PERIOD 65536UL
 #define BIOSTICKS (*(DWORD far *)0x0040006CL)
 static struct {DWORD callback; WORD device; char far *type; char far *name; char far *alias;} op;
 static struct {DWORD callback, result, item, track;} st;
-static DWORD base;
+static DWORD base, notify = 9;          /* any window */
 
 /* us from the timer chip in mode 2 and the BIOS */
 static DWORD us(void)
@@ -66,8 +68,8 @@ static DWORD ask(DWORD what)
 
 int main(int n, char **a)
 {
-    DWORD t0, t1, t2, t3, t, r, next, sum = 0, most = 0, ticks = 0, stall = 0;
-    WORD waiting, least = 0xffff, playing;
+    DWORD t0, t1, t2, t3, t, r, next, sum = 0, most = 0, ticks = 0, stall = 0, longest;
+    WORD waiting, least = 0xffff, playing, gaps;
 
     if (n < 2)
         return 1;
@@ -96,13 +98,14 @@ int main(int n, char **a)
     if (n > 2)
         MciBank(op.device, (WORD)atoi(a[2]));
     t2 = us();
-    r = MciCommand(op.device, 0x806, 0UL, 0UL);
+    r = MciCommand(op.device, 0x806, 1UL, (DWORD)(void far *)&notify);
     t3 = us();
     if (r) {
         printf("play %lu\n", r);
         return 3;
     }
     waiting = TCDebug(0);
+    longest = (ask(1) / 1000 + 120) * SECOND;
     next = simCycles + PERIOD;
     do {
         if (simRunning) {
@@ -127,12 +130,20 @@ int main(int n, char **a)
                 least = TCDebug(0);
             playing = ask(4) == 526UL;
         }
-    } while (playing);
+    } while (playing && simCycles < longest);
+    gaps = MciDebug(9);
+    t = ask(2);
     printf("%s: %lu ms of music\n", a[1], ask(1));
     printf("open %lu ms, start %lu ms with %u states ready\n", (t1 - t0) / 1000, (t3 - t2) / 1000, waiting);
     printf("service %lu ms in all, longest %lu ms, never less than %u states\n", sum / 1000, most / 1000, least);
     printf("%lu states, %lu interrupts\n", states, ticks);
     MciCommand(op.device, 0x804, 0UL, 0UL);
+    if (playing)
+        printf("never ended\n");
+    else if (notices == 1 && notice == 1 && t == st.result)
+        printf("played to its end, %u gaps\n", gaps);
+    else
+        printf("stopped: report %u, %u times, at %lu ms\n", notice, notices, t);
     chipFlush();
     if (chipFile >= 0)
         _dos_close(chipFile);

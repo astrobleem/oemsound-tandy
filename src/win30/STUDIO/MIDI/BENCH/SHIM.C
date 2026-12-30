@@ -28,6 +28,7 @@ WORD simLatch = 65535U;                 /* and after that */
 WORD simRunning;
 WORD memory;                            /* 0 plenty, 1 none, 2 little */
 WORD speakerTaken, unpaired;            /* another owner; an older clock */
+WORD notices, notice;                   /* how often the player reported an end, and which */
 
 /* ---- what the driver does to the sound ---- */
 DWORD states, statesHash, chipBytes, chipHash;
@@ -303,5 +304,12 @@ WORD FAR PASCAL SetTimer(HANDLE w, int i, WORD t, FARPROC f) { return 1; }
 BOOL FAR PASCAL KillTimer(HANDLE w, int i) { return 1; }
 BOOL FAR PASCAL IsWindow(HANDLE w) { return 1; }
 HANDLE FAR PASCAL GetWindowTask(HANDLE w) { return 7; }
-BOOL FAR PASCAL PostMessage(HANDLE w, WORD m, WORD a, LONG b) { return 1; }
+BOOL FAR PASCAL PostMessage(HANDLE w, WORD m, WORD a, LONG b)
+{
+    if (m == 0x3b9) {
+        ++notices;
+        notice = a;
+    }
+    return 1;
+}
 LONG FAR PASCAL DefWindowProc(HANDLE w, WORD m, WORD a, LONG b) { return 0; }

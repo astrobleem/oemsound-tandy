@@ -29,8 +29,8 @@ buttons and asks the real sound driver what is on.
 | --- | ---: | --- |
 | Beats Lab | 57 | 160x200x16, 320x200x16, 320x200x4, 640x200x4 |
 | Effects Lab | 41 | all five modes |
-| Winamp | 29 | all five modes |
-| MML Fiddle | 24 | all five modes |
+| Winamp | 36 | all five modes |
+| MML Fiddle | 25 | all five modes |
 | Mini Piano | 24 | all five modes |
 | JoyMIDI | 38 | all five modes |
 | MiniMIDI | 28 | all five modes |
@@ -51,6 +51,17 @@ deleted it when the disk was full.
 MiniMIDI has to bring back the instruments of the beginning when it moves back or repeats. Its first version
 kept the later ones and failed both checks.
 
+Winamp reads song lists from other programs: full paths shorter than the kit's own folder, a song called
+`#1.MID`, comments, and a last line without an end. Its first version failed five of these seven checks.
+Fiddle shows its longest hint in the 158 pixels of the narrowest screen, and every dot of every letter has to
+be there. Hints longer than 190 pixels used to vanish, and 158 to 190 pixels lost their end; now they take
+two rows.
+
+GitHub cannot run any of this: Windows 3.0 and Microsoft C are not ours to hand out. It does run
+[HOSTTEST.C](HOSTTEST.C), which checks the list reader and the line breaks, and [NATIVE.PY](NATIVE.PY). That one
+compares the sources with [NATIVE.JSN](NATIVE.JSN), the record of the runs on this page, and fails when anything
+changed after them. It cannot prove that the runs took place.
+
 Beats Lab's engine files are compiled for size now instead of without optimization. The first 1,500 output
 bursts of each of the six demos give the same checksum either way.
 
@@ -63,12 +74,14 @@ script lists. Result on December 29, 2026:
 | | |
 | --- | --- |
 | 853 files opened, more than half of them broken or at a limit | the same ones refused, the same length and number of events |
-| 91 songs, with the speaker free and taken, in memory, in pieces and from disk | every one of about 80,000 changes of a tone, the noise or the speaker is there, at the same clock cycle |
+| 91 songs, with the speaker free and taken, in memory, in pieces and from disk | every one of about 80,000 changes of a tone, the noise or the speaker is there, at the same clock cycle; both players report the end of every song at its full length |
+| 25 songs, most of them 70 seconds long, without service for 40 seconds from the fifth on, in memory and from disk | each falls silent once, goes on where it stopped, has every later change in time, and plays to its end; the published driver gives up 13 of them |
 | 120 runs of random live calls to `MIDICLK.DLL`, 577,000 calls | the same answers, status blocks and 137,756 sound states |
 | 80 runs of random calls to `RAWCLK.DLL`, 865,000 calls | the same 952,355 bytes to the chip at the same times |
 
-24 songs were left without service for 40 seconds in the middle. All of them went on exactly where they had
-stopped.
+The test without service was done by hand at first; now it is part of the script. Three drivers damaged on
+purpose did not pass it: one that never goes on, one that loses the state that was waiting, and one that ends a
+second early after a gap.
 
 On genuine Windows 3.0, on the emulated 4.77 MHz machine below: a song of 48 KB with 14 tracks plays to its
 end in step with the 7.16 MHz recording. With menus, the Add dialog, minimizing and restoring from the fourth

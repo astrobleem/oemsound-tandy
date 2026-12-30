@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 WINLIB = 'experimental/WINLIB30/SOURCE'
 PIT = 'experimental/PITPUBLIC/PITEXPR/SOURCE'
-SHARED = ['PANEL.C', 'PANEL.H', 'MINIFONT.H', 'BOX.H', 'FILEBOX.H']
+SHARED = ['PANEL.C', 'PANEL.H', 'MINIFONT.H', 'WRAP.H', 'BOX.H', 'FILEBOX.H']
 CLOCK = [(WINLIB, 'TIMECLK.H'), (WINLIB, 'TCBURST.H'), (WINLIB, 'TCXBASS.H'), (WINLIB, 'PITLINK.H')]
 # name: (files of this folder, files that others own)
 PROGRAMS = {
@@ -34,7 +34,7 @@ PROGRAMS = {
               [('src/win30/EFFECTS', 'FXCORE.C'), ('src/win30/EFFECTS', 'FXCORE.H'), (WINLIB, 'FXMERGE.C'), (WINLIB, 'FXMERGE.H')] + CLOCK),
     'EFFECTS': (['EFFECTS.C', 'EFFECTS.RH', 'FXTEST.H', 'TESTDISK.H'],
                 [('src/win30/EFFECTS', 'FXCORE.C'), ('src/win30/EFFECTS', 'FXCORE.H')] + CLOCK),
-    'MINIPLAY': (['MINIPLAY.C', 'MINIPLAY.RH', 'WPTEST.H', 'TESTDISK.H'],
+    'MINIPLAY': (['MINIPLAY.C', 'MINIPLAY.RH', 'WPTEST.H', 'TESTDISK.H', 'LISTLINE.H'],
                  [('src/win30/PLAYER', n) for n in ('LWAUDIO.H', 'MCIAPI.H', 'RAWAPP.C', 'RAWAPP.H', 'RAWFILE.C', 'RAWFILE.H', 'FMTAPP.C',
                                                     'FMTAPP.H', 'FMTCORE.C', 'FMTCORE.H', 'VGM.C', 'VGM.H', 'VGMGRP.C', 'VGMGRP.H', 'MODPLAY.C',
                                                     'MODPLAY.H', 'GUNZIP.C', 'GUNZIP.H', 'PLLIST.C', 'PLLIST.H', 'TCBURST.H', 'TIMECLK.H')]),

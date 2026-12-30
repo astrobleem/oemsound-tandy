@@ -101,6 +101,29 @@ def songs():
     return [song(r, r.choice((.5, 1, 1, 2, 4)), r.choice((3, 6, 12, 30))) for _ in range(90)]
 
 
+def long_songs():
+    """Seventy seconds with something to hear until the last one, for the test without service. Every
+    third is so dense that the 1024 states of the clock are the limit, not the 20 seconds."""
+    out = []
+    for i in range(24):
+        r = random.Random(100+i)
+        tracks = []
+        for c in r.sample((0, 1, 2, 3, 4, 5, 9), r.choice((1, 2, 4))):
+            ev, ms = number(0)+bytes((0xc0 | c, r.randrange(128))), 0
+            while ms < 68000:
+                key, wait, held = r.randint(40, 90), r.choice((0, 30, 120, 400)), r.choice((60, 150, 480, 1100))
+                if i % 3 == 0:
+                    wait, held = r.choice((0, 9, 20)), r.choice((12, 25, 40))
+                ev += number(wait)+bytes((0x90 | c, key, r.randint(40, 127)))
+                if r.random() < .2:
+                    ev += number(0)+bytes((0xe0 | c, r.randrange(128), r.randrange(128)))
+                ev += number(held)+bytes((0x80 | c, key, 64))
+                ms += wait+held
+            tracks.append(ev+number(200)+END)
+        out.append(file(tracks, 500, 1))        # 500 ticks for a beat of 500 ms
+    return out
+
+
 def verdicts():
     r = random.Random(2)
     out = [song(r, r.choice((.3, 1, 2)), 900 if i % 9 == 0 else r.choice((1, 4, 6, 15)), i % 4 > 0) for i in range(300)]

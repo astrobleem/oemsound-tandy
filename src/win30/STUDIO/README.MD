@@ -109,13 +109,17 @@ python3 -B src/win30/STUDIO/BUILD.PY --toolchain TOOLS --watcom OW19 --lock EMU.
 python3 -B src/win30/STUDIO/BUILD.PY ... --test --out NEWDIR2      programs that check themselves
 python3 -B src/win30/STUDIO/PACK.PY --build NEWDIR --out STUDIO.ZIP
 python3 -B src/win30/STUDIO/PACK.PY --verify                       needs only Python
+python3 -B src/win30/STUDIO/NATIVE.PY --check                      the recorded runs belong to these sources
 python3 -B src/win30/STUDIO/MIDI/BENCH/CHECK.PY --toolchain TOOLS --lock EMU.LOCK --out NEWDIR3
 ```
 
-The last one is for work on the MIDI driver. It builds the published driver and this one as DOS programs
+`CHECK.PY` is for work on the MIDI driver. It builds the published driver and this one as DOS programs
 and compares them on hundreds of made-up songs, damaged files and random live calls, down to the moment
 at which every tone changes. Its `BENCH.EXE` also tells how long opening, starting and playing a song
 takes on an 8088.
+
+After any change to a source, run the self-tests and that comparison again and write them down with
+`NATIVE.PY --record`; GitHub refuses the kit otherwise. [HOSTTEST.C](HOSTTEST.C) runs on any computer.
 
 `TOOLS` is a folder with Microsoft C 6, LINK4, MASM and the Windows 3.0 DDK includes; `OW19` is Open
 Watcom 1.9, for its resource compiler. `MKFONT.PY` makes the small letters, `MKICON.PY` the icons and

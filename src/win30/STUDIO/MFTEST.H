@@ -20,11 +20,36 @@ static void check(char *what, int okay)
     }
 }
 
+/* The longest hint in the room it has on a screen of 160 pixels: count the dots of its letters. */
+#include "MINIFONT.H"
+static void testHint(void)
+{
+    static char hint[] = "The part starts with this sound; an @ in the text changes it";
+    HDC dc = GetDC(win);
+    int i, r, x, y, want = 0, got = 0, w = sayW < 158 ? sayW : 158;
+    WORD bits;
+
+    for (i = 0; hint[i]; i++) {
+        x = hint[i] >= 'a' ? hint[i] - 65 : hint[i] - 33;
+        for (r = 0; r < 5 && x >= 0; r++)
+            for (bits = miniRow[x][r]; bits; bits <<= 1)
+                want += (bits & 0x8000) != 0;
+    }
+    PnLine(dc, sayX, sayY, w, sayH, K_TEXT, K_BACK, hint);
+    for (y = 0; y < sayH; y++)
+        for (x = 0; x < w; x++)
+            got += GetPixel(dc, sayX + x, sayY + y) == pnRGB[K_TEXT];
+    ReleaseDC(win, dc);
+    sayWaits = 1;
+    check("every letter of the longest hint shows at 160 pixels", want > 300 && got == want);
+}
+
 static void testEnd(void)
 {
     char line[40];
     HFILE f = _lcreat("C:\\MMLFIDL.LOG", 0);
 
+    testHint();
     check("no owner at the end", !opened && debug && !debug(1));
     wsprintf(line, "TOTAL_FAILURES=%d\r\n", failures);
     _lwrite(f, testLog, testBytes);

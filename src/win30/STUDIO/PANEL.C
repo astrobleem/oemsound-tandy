@@ -4,6 +4,7 @@
 #include <string.h>
 #include "PANEL.H"
 #include "MINIFONT.H"
+#include "WRAP.H"
 
 #define SHEET_W 512
 #define SHEET_H 112
@@ -118,32 +119,15 @@ static void stamp(int x, int y, WORD *row, int wide, int high, int scale)
         DeleteObject(map);
 }
 
-static int miniIndex(char c)
-{
-    if (c >= 'a' && c <= 'z')
-        c -= 32;
-    return c > 32 && c < 96 ? c - 33 : -1;
-}
-
-static int miniLength(char *s)
-{
-    int n = 0, i;
-    for (; *s; s++) {
-        i = miniIndex(*s);
-        n += (i < 0 ? 2 : miniWide[i]) + 1;
-    }
-    return n ? n - 1 : 0;
-}
-
 /* the whole word as one bitmap, so that a small label costs one blit */
 static void miniText(HDC to, int x, int y, int room, char *s, DWORD how)
 {
-    static BYTE bits[5][24];
+    static BYTE bits[5][48];
     HBITMAP map, was;
     HDC dc;
     int wide = miniLength(s), i, k, r, at = 0;
 
-    if (wide > 190 || !wide)
+    if (wide > 380 || !wide)
         return;
     memset(bits, 0xff, sizeof bits);
     k = ((wide + 15) >> 4) * 2;                 /* bytes in a row; rows follow each other */
@@ -309,12 +293,14 @@ void PnTile(HDC dc, int x, int y, int w, int h, int style, int ink, int paper, c
     BitBlt(dc, x, y, w, h, sheet, t->x, t->y, SRCCOPY);
 }
 
-/* one line of any length: Windows' letters when they fit, else the small ones */
+/* a hint of up to 63 letters: Windows' letters when they fit, else the small ones, in two rows if needed */
 void PnLine(HDC dc, int x, int y, int w, int h, int ink, int paper, char *text)
 {
+    static char row[2][WRAP_TEXT];
     RECT r;
     TEXTMETRIC tm;
     HFONT old = SelectObject(dc, GetStockObject(SYSTEM_FONT));
+    int i, n;
 
     SetRect(&r, x, y, x + w, y + h);
     SetTextColor(dc, pnRGB[ink]);
@@ -324,7 +310,10 @@ void PnLine(HDC dc, int x, int y, int w, int h, int ink, int paper, char *text)
         ExtTextOut(dc, x, y + (h - tm.tmHeight) / 2, ETO_OPAQUE | ETO_CLIPPED, &r, text, strlen(text), NULL);
     } else {
         ExtTextOut(dc, x, y, ETO_OPAQUE, &r, "", 0, NULL);
-        miniText(dc, x, y + (h - 5) / 2, w, text, SRCCOPY);
+        n = miniWrap(text, w, h > 10 ? 2 : 1, row);
+        y += (h + 1 - 6 * n) / 2;
+        for (i = 0; i < n; i++, y += 6)
+            miniText(dc, x, y, w, row[i], SRCCOPY);
     }
     SelectObject(dc, old);
 }

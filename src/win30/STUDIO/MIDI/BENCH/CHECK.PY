@@ -9,8 +9,13 @@ is the same. A program with a real timer chip also gets honest times from it: st
 
 The reference is the published source in experimental/WINLIB30/SOURCE with two corrections, see FIXES.
 What must agree: which files are refused; length and number of events; everything that can be heard, and
-when, with the speaker free and taken, and with the song in memory, in pieces and on disk; in LIVE
-every answer, every status block and every sound state; in CLOCK every byte to the chip.
+when, with the speaker free and taken, and with the song in memory, in pieces and on disk; that every
+song is played to its end, by the player's own report, without a gap; in LIVE every answer, every status block and every
+sound state; in CLOCK every byte to the chip.
+
+Then long songs get no service for 40 seconds, as when Windows is busy with itself. The published driver
+gives up in the busier ones. This one must fall silent once, go on where it stopped,
+leave out nothing, and still play to the end.
 """
 from pathlib import Path
 import argparse
@@ -131,6 +136,41 @@ def heard(log):
     return out
 
 
+ENDED = re.compile(r'^played to its end, (\d+) gaps$', re.M)
+
+
+def ending(text):
+    """How often the music stopped on the way, or None if the song was not played to its end"""
+    m = ENDED.search(text)
+    return int(m[1]) if m else None
+
+
+def silent(change):
+    tones, noise, speaker = change[1]
+    return all(v == 15 for v, _ in tones) and noise[0] == 15 and not speaker
+
+
+def went_on(whole, broken):
+    """One silence, and before and after it exactly the changes of the song that had its service"""
+    k = next((i for i, (u, v) in enumerate(zip(whole, broken)) if u != v), 0)
+    if not k:
+        return 'no gap'
+    after, rest = broken[k:], whole[k:]
+    if not silent(whole[k-1]):                  # else it stopped in a rest, and nothing more is heard of it
+        if not silent(after.pop(0)):
+            return 'not silent'
+        if after and after[0][1] == whole[k-1][1] and after[0][1] != rest[0][1]:
+            after.pop(0)                        # what sounded before the silence comes back first
+        elif silent(rest[0]):                   # the song had a rest next, which came with the gap
+            rest.pop(0)
+    if not rest or [x[1:] for x in after] != [x[1:] for x in rest]:
+        return 'other sounds after the gap'
+    late = {x[0]-y[0] for x, y in zip(after, rest)}
+    if len(late) != 1 or not 0 < late.pop() < 40*1193182:
+        return 'not in time after the gap'
+    return ''
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--toolchain', type=Path, required=True)
@@ -157,15 +197,35 @@ def main():
 
     songs = [(HERE.parents[1]/'DEMO.MID').read_bytes(), *[f.read_bytes() for f in a.song], *SONGS.songs()]
     for what, bank, options in (('speaker free', 0, '0 0'), ('speaker taken', 0, '0 1'), ('Chamber, from disk', 1, '1 0'), ('in pieces', 0, '2 0')):
-        wrong = changes = 0
+        wrong = changes = short = short_old = 0
         for j in range(0, len(songs), 12):
             part = songs[j:j+12]
             commands = [f'S{i}.MID {bank} 1 {options}' for i in range(len(part))]
-            x, y = old.run(commands, part, True)[1], new.run(commands, part, True)[1]
+            (s, x), (t, y) = old.run(commands, part, True), new.run(commands, part, True)
             wrong += sum(u != v for u, v in zip(x, y))
             changes += sum(map(len, x))
-        print(len(songs), 'songs,', what+':', changes, 'changes of the sound,', wrong, 'songs differ')
-        bad += wrong
+            short += sum(ending(v) != 0 for v in t)
+            short_old += sum(ending(u) is None for u in s)
+        print(len(songs), 'songs,', what+':', changes, 'changes of the sound,', wrong, 'songs differ;', short, 'not played to the end,',
+              short_old, 'by the published driver')
+        bad += wrong+short
+
+    songs = [(HERE.parents[1]/'DEMO.MID').read_bytes(), *SONGS.long_songs()]
+    for what, options in (('in memory', '0 0'), ('from disk', '1 0')):
+        faults, gave_up = {}, 0
+        for j in range(0, len(songs), 12):
+            part = songs[j:j+12]
+            whole, broken = ([f'S{i}.MID 0 1 {options}{stall}' for i in range(len(part))] for stall in ('', ' 5'))
+            gave_up += sum(ending(t) is None for t in old.run(broken, part))
+            (s, x), (t, y) = new.run(whole, part, True), new.run(broken, part, True)
+            for i in range(len(part)):
+                fault = 'not played to the end' if ending(s[i]) != 0 or ending(t[i]) is None else \
+                    f'{ending(t[i])} gaps' if ending(t[i]) != 1 else went_on(x[i], y[i])
+                if fault:
+                    faults[j+i] = fault
+        print(len(songs), 'songs without service for 40 seconds,', what+':', len(faults), 'did not go on as they should;',
+              gave_up, 'given up by the published driver', faults or '')
+        bad += len(faults)+(not gave_up)
 
     for main, commands in (('LIVE', [f'{seed} 12 150 {mode}' for mode in range(3) for seed in range(1, a.live+1)]),
                            ('CLOCK', [f'{seed} 20 200 {mode}' for mode in (0, 2) for seed in range(1, a.live+1)])):

@@ -88,6 +88,53 @@ static void testSaving(void)
     check("an interrupted save is repaired", (int)songs.count == count && fileSum(list) == sum && !fileSum(spare));
 }
 
+static int testWrite(char *path, char *what)
+{
+    HFILE f = _lcreat(path, 0);
+    int n = strlen(what), okay;
+
+    if (f == HFILE_ERROR)
+        return 0;
+    okay = (int)_lwrite(f, what, n) == n;
+    return _lclose(f) != HFILE_ERROR && okay;
+}
+
+/* Lists as other programs write them. C:\A.MID is shorter than the folder of the kit, and in the
+ * line before it a # stands just where that folder ends. */
+static void testReading(void)
+{
+    static char list[144], sharp[144];
+    int count = songs.count, i;
+
+    strcpy(list, directory);
+    strcat(list, "WINAMP.M3U");
+    strcpy(sharp, directory);
+    strcat(sharp, "#1.MID");
+    testWrite("C:\\A.MID", "x");
+    testWrite("C:\\B.MID", "x");
+    testWrite(sharp, "x");
+    wsprintf(text, "#EXTM3U\r\n%s\r\nC:\\A.MID\r\nDEMO.MID\r\n#DEMO.MID\r\nC:\\B.MID", (LPSTR)sharp);
+    check("a list from elsewhere", testWrite(list, text));
+    PLLClear(&songs);
+    loadList();
+    check("a short full path is read", find("A.MID") >= 0);
+    check("a last line without an end is read", find("B.MID") >= 0);
+    check("a song called #1.MID is no comment", find("#1.MID") == 0);
+    check("comments are", songs.count == 4);
+    listChanged = 1;
+    i = saveList();
+    PLLClear(&songs);
+    loadList();
+    check("all of them come back", i && songs.count == 4 && find("#1.MID") == 0 && find("B.MID") == 3);
+    remove("C:\\A.MID");
+    remove("C:\\B.MID");
+    remove(sharp);
+    testWrite(list, "DEMO.MID\r\nSTREAM.MID\r\nSHORT.VGM\r\nPLUCK.TND\r\nCHIME.SND\r\n");
+    PLLClear(&songs);
+    loadList();
+    check("the kit's list again", (int)songs.count == count);
+}
+
 static void testEnd(void)
 {
     char line[80], path[144];
@@ -186,6 +233,7 @@ static void testTick(void)
     case 14:
         check("stop is silent", !playing && !chip(1) && !device);
         testSaving();
+        testReading();
         InvalidateRect(win, NULL, 0);
         UpdateWindow(win);
         check("the display is painted before its title", !PnGet(IDC_GLASS)->dirty && PnGet(IDC_NAME)->dirty);

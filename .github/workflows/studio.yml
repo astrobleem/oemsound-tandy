@@ -18,3 +18,9 @@ jobs:
           python3 -B src/win30/STUDIO/MKFONT.PY --check
           python3 -B src/win30/STUDIO/MKDEMO.PY --check
           python3 -B src/win30/STUDIO/PACK.PY --verify
+      - name: Test the song list reader and the line breaks
+        run: |
+          cc -x c -std=c89 -Wall -Werror -Wno-unused-variable -fsanitize=address,undefined -o "$RUNNER_TEMP/hosttest" src/win30/STUDIO/HOSTTEST.C
+          "$RUNNER_TEMP/hosttest"
+      - name: The recorded runs on Windows 3.0 belong to these sources
+        run: python3 -B src/win30/STUDIO/NATIVE.PY --check
