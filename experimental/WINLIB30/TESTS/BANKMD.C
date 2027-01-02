@@ -12,7 +12,7 @@ int main(void)
  paired=1;rpairlive=pairLive;
  ck(MDInstrumentBank(h,1)==MD_OK,"select Chamber");
  ck(instrumentBank==1&&synth.bank==1&&folded.bank==1,"selected both");
- a=synth;b=folded;ck(MDInstrumentBank(h,2)==MD_BAD,"invalid bank refused");
+ a=synth;b=folded;ck(MDInstrumentBank(h,4)==MD_BAD,"invalid bank refused");
  ck(!memcmp(&a,&synth,sizeof(a))&&!memcmp(&b,&folded,sizeof(b))&&instrumentBank==1,"invalid bank no mutation");
  task=2;ck(MDInstrumentBank(h,0)==MD_BUSY,"foreign bank refused");task=1;
  ck(instrumentBank==1,"foreign selection unchanged");
@@ -35,6 +35,15 @@ int main(void)
  ck(synth.bank==1&&folded.bank==1&&instrumentBank==1,"live reset keeps Chamber both");
  ck(MDSeed(h,info.generation,660,0x7f3c90)==MD_OK,"ordinary seed uses selection");
  ck(synth.voice[0].bank==1&&folded.voice[0].bank==1,"ordinary seed Chamber both");
+ ck(MDInstrumentBanks()==4,"additive query four banks");
+ ck(MDInstrumentBank(h,2)==MD_OK&&MDReset(h,1000)==MD_OK,"Stage reset");gen=info.generation;
+ ck(MDSeedBank(h,gen,950,0x000bc0,3)==MD_OK,"Reference program seed");
+ ck(MDSeedBank(h,gen,950,0x7f3c90,3)==MD_OK,"Reference tone seed");
+ ck(synth.voice[0].bank==3&&folded.voice[0].bank==3&&synth.voice[0].preset==InstReferencePreset(11),"Reference held mapping both");
+ ck(MDSeedBank(h,gen,960,0x7f2699,2)==MD_OK,"Stage drum seed");
+ ck(synth.voice[3].bank==2&&folded.voice[3].bank==2&&synth.noise==folded.noise&&synth.noise==(InstStageDrum(38)&7),"Stage drum latched both");
+ ck(MDInstrumentBank(h,3)==MD_OK&&synth.voice[3].bank==2&&synth.bank==3&&folded.bank==3,"selection keeps held drum");
+ ck(MDBeginLive(h,1200)==MD_OK&&synth.bank==3&&folded.bank==3,"Reference live generation");
  ck(MDClose(h)==MD_OK&&!lease,"bank owner cleanup");
  ck(MDOpen(&h)==MD_OK&&instrumentBank==0&&synth.bank==0&&folded.bank==0,"new owner starts Default");
  ck(MDClose(h)==MD_OK,"new owner cleanup");

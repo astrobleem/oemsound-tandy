@@ -59,6 +59,9 @@ tones and the noise are really doing.
 
 - Add a whole folder at once; the list is kept for next time
 - Two sets of MIDI instruments: Default and Chamber
+- The matching WINLIB30 source now also supports Stage and the expanded GM168 Reference bank.
+  See [bank selection](https://github.com/astrobleem/libwintandy/blob/main/docs/BANKS.TXT).
+  Studio release binaries remain unchanged.
 - A MIDI song starts in seconds, not after half a minute
 
 MIDI and MOD are arranged for the chip's voices: square waves, not samples.

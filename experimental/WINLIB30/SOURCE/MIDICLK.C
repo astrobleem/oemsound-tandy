@@ -120,7 +120,7 @@ int MDAPI WEP(int reason){return 1;}
 
 WORD MDAPI MDSeedBank(WORD h,DWORD gen,DWORD at,DWORD msg,WORD bank){WORD r;
  if(!valid(h))return MD_BUSY;if(gen!=info.generation)return MD_STALE;
- if(bank>MD_BANK_CHAMBER||info.state!=MD_OPEN||haveTime||committed||acount||(LONG)(at-origin)>0||origin-at>2147483647UL||(seeded&&(LONG)(at-seedAt)<0))return MD_BAD;
+ if(bank>MD_BANK_REFERENCE||info.state!=MD_OPEN||haveTime||committed||acount||(LONG)(at-origin)>0||origin-at>2147483647UL||(seeded&&(LONG)(at-seedAt)<0))return MD_BAD;
  if(!MSValidMessage(msg,synth.speakerMode)||(paired&&!MSValidMessage(msg,folded.speakerMode)))return MD_BAD;
  MSBank(&synth,bank);MSBank(&folded,bank);
  r=MSMessage(&synth,at-origin,msg)||(paired&&MSMessage(&folded,at-origin,msg));
@@ -128,10 +128,11 @@ WORD MDAPI MDSeedBank(WORD h,DWORD gen,DWORD at,DWORD msg,WORD bank){WORD r;
  if(r)return MD_BAD;seeded=1;seedAt=at;return 0;}
 WORD MDAPI MDSeed(WORD h,DWORD gen,DWORD at,DWORD msg){return MDSeedBank(h,gen,at,msg,instrumentBank);}
 WORD MDAPI MDInstrumentBank(WORD h,WORD bank){if(!valid(h))return MD_BUSY;
- if(bank>MD_BANK_CHAMBER)return MD_BAD;
+ if(bank>MD_BANK_REFERENCE)return MD_BAD;
  MSBank(&synth,bank);MSBank(&folded,bank);instrumentBank=bank;return 0;}
 WORD MDAPI MDTiming(WORD h,WORD mode){if(!valid(h))return MD_BUSY;if(info.state!=MD_OPEN||haveTime||committed||mode>2)return MD_BAD;policy=mode;info.flags=(voiceFlags<<8)|mode;return 0;}
 
+WORD MDAPI MDInstrumentBanks(void){return 4;}
 DWORD MDAPI MDVersion(void){return 0x00080100UL;}
 
 WORD MDAPI MDClock(WORD h,DWORD FAR *out){if(!valid(h))return MD_BUSY;if(!out)return MD_BAD;update();*out=clockMS;return 0;}

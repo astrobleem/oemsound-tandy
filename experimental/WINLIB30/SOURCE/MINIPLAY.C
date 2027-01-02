@@ -33,8 +33,9 @@ static void trace(char *s){HFILE f=_lopen("C:\\PAINT.LOG",OF_WRITE);if(f==HFILE_
 #define trace(s)
 #endif
 typedef WORD(FAR PASCAL *BANKSET)(WORD,WORD);
-static CMD command;static ONE debug;static BANKSET setInstrumentBank;
-static WORD selectedBank;static char bankIni[144];static HWND bankButton;
+typedef WORD(FAR PASCAL *BANKS)(void);
+static CMD command;static ONE debug;static BANKSET setInstrumentBank;static BANKS instrumentBanks;
+static WORD selectedBank,bankCount=2;static char bankIni[144];static HWND bankButton;
 typedef WORD (FAR PASCAL *PUMP)(void);static PUMP foregroundPump;
 static DWORD lastService;static WORD foregroundCalls,clockRedraws,lastAck;
 static HMODULE module,browseModule;static HWND mainWindow,fileBox,label,clockBox,listBox,trackBox,playlistStatus;
@@ -91,15 +92,24 @@ static void caption(char *s)
 /* The bank is a foreground MIDI preference, not another sound provider. */
 static void bankCaption(void)
 {
- LtwSetText(bankButton,compactMode?(selectedBank?"Chamber":"Default"):
-     (selectedBank?"MIDI: Chamber":"MIDI: Default"));
+ LPCSTR shortName=selectedBank==0?"Default":selectedBank==1?"Chamber":selectedBank==2?"Stage":"Ref.";
+ LPCSTR longName=selectedBank==0?"MIDI: Default":selectedBank==1?"MIDI: Chamber":selectedBank==2?"MIDI: Stage":"MIDI: Reference";
+ if(bankButton)LtwSetText(bankButton,compactMode?shortName:longName);
+}
+/* Older MCI providers expose only ordinal 905. Never rewrite a saved new
+   bank just because this kit currently lacks it; fall back in memory. */
+static void refreshBanks(void)
+{
+ bankCount=instrumentBanks&&instrumentBanks()==4?4:2;
+ if(selectedBank>=bankCount)selectedBank=0;
+ bankCaption();
 }
 static void chooseBank(void)
 {
- WORD wanted=selectedBank^1;
+ WORD wanted;refreshBanks();wanted=selectedBank+1;if(wanted>=bankCount)wanted=0;
  if(device&&setInstrumentBank(device,wanted)){caption("Bank unavailable");return;}
  selectedBank=wanted;bankCaption();
- if(!WritePrivateProfileString("FauxBlaster","Bank",wanted?"1":"0",bankIni))
+ if(!WritePrivateProfileString("FauxBlaster","Bank",wanted==0?"0":wanted==1?"1":wanted==2?"2":"3",bankIni))
   caption("Cannot save bank");
 }
 /* Decode/preflight run in the foreground. Keep painting and cancellation
@@ -329,7 +339,7 @@ static void play(void)
  gp.callback=(DWORD)mainWindow;
  r=command(device,MC_PLAY,MC_NOTIFY,(DWORD)(LPVOID)&gp);
  if(r){if(!closeFile()){wsprintf(text,"E%lu",r);caption(text);}return;}
- playing=1;lastService=GetTickCount();caption("Playing");
+ refreshBanks();playing=1;lastService=GetTickCount();caption("Playing");
 
 
 }
@@ -473,13 +483,14 @@ int PASCAL WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR cmd,int show)
  n=GetModuleFileName(inst,directory,sizeof(directory));if(!n || n>=sizeof(directory)-13)return 1;for(i=0;i<n;++i)if(directory[i]=='\\' || directory[i]=='/')last=i+1;directory[last]=0;RawInit(directory);FmtInit(directory);FmtSetProgress(formatProgress);
  lstrcpy(bankIni,directory);lstrcat(bankIni,"WINAMP.INI");
  selectedBank=GetPrivateProfileInt("FauxBlaster","Bank",0,bankIni);
- if(selectedBank>1)selectedBank=0;
+ if(selectedBank>3)selectedBank=0;
  lstrcpy(dll,directory);lstrcat(dll,"MCITNDY.DLL");wsprintf(text,"DLL %s\r\n",(LPSTR)dll);logText();module=LoadLibrary(dll);
  wsprintf(text,"LOAD_RESULT %u\r\n",module);logText();
  if(module<32){MessageBox(0,"Keep MCITNDY.DLL with this player.","Tandy Winamp",MB_OK);return 1;}
  foregroundPump=(PUMP)GetProcAddress(module,(LPSTR)900L);
  command=(CMD)GetProcAddress(module,(LPSTR)701L);debug=(ONE)GetProcAddress(module,(LPSTR)904L);
  setInstrumentBank=(BANKSET)GetProcAddress(module,(LPSTR)905L);
+ instrumentBanks=(BANKS)GetProcAddress(module,(LPSTR)907L);refreshBanks();
  check("command_export",command!=0);if(!command||!setInstrumentBank){
   MessageBox(0,"Run Winamp Setup Repair to restore its sound files.","Tandy Winamp",MB_OK);FreeLibrary(module);return 1;}
  lstrcpy(filename,directory);lstrcat(filename,"STREAM.MID");

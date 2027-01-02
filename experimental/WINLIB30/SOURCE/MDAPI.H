@@ -45,8 +45,12 @@ WORD MDAPI MDVoiceMode(WORD,WORD);
    Existing voices keep their latched bank. Invalid IDs do not alter state. */
 #define MD_BANK_DEFAULT 0
 #define MD_BANK_CHAMBER 1
+#define MD_BANK_STAGE 2
+#define MD_BANK_REFERENCE 3
+/* Optional additive query; older providers expose two banks. */
+WORD MDAPI MDInstrumentBanks(void);
 WORD MDAPI MDInstrumentBank(WORD,WORD);
-/* Seed an existing melodic voice with its own latched bank. The selected
+/* Seed an existing melodic or percussion voice with its own latched bank. The selected
    bank for subsequent notes is unchanged, including on a refused seed. */
 WORD MDAPI MDSeedBank(WORD,DWORD,DWORD,DWORD,WORD);
 WORD MDAPI MDDebug(WORD,WORD);

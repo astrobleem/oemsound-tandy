@@ -176,7 +176,7 @@ static void test_groups(void)
 
 static void test_invalid(void)
 {
-    static const LTP_U16 bad[3] = {2, 255, 65535U};
+    static const LTP_U16 bad[3] = {4, 255, 65535U};
     MSYN s;
     TRACE ref, got;
     unsigned base, i;

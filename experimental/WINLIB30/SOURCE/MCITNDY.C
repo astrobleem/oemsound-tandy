@@ -11,7 +11,8 @@ static HFILE hfile=-1;static DWORD length,position;static HMODULE pin;
 static int valid(WORD id){return device&&id==device&&owner==GetCurrentTask();}
 static void signal(WORD reason){HWND w=notify;notify=0;if(w&&IsWindow(w))PostMessage(w,MC_NOTIFYMSG,reason,(LONG)device);}
 WORD MCEXPORT MciBank(WORD id,WORD bank){if(!valid(id))return (WORD)MC_BADID;
- if(bank>1)return (WORD)MC_PARAM;return SCBank(bank)?(WORD)MC_BUSY:0;}
+ if(bank>=SCBanks())return (WORD)MC_PARAM;return SCBank(bank)?(WORD)MC_BUSY:0;}
+WORD MCEXPORT MciBanks(void){return SCBanks();}
 WORD MCEXPORT MciDebug(WORD q){switch(q){case 1:return count;case 2:return SCDebug(6);case 3:return refillCalls;case 4:return maxPumpMs;case 5:return 0;case 6:return fileBytes;case 7:return 1024;case 8:return SCDebug(3);case 9:return SCDebug(2);case 10:return paused;}return openStage;}
 WORD MCEXPORT MciPump(void){WORD r;DWORD then,span;if(!valid(device)||!playing||inPump)return 0;inPump=1;then=GetTickCount();r=SCPump();position=SCPosition();refillCalls++;
  if(r!=1){if(!SCStop()){playing=paused=0;signal(r?MC_FAILURE:MC_SUCCESS);}}

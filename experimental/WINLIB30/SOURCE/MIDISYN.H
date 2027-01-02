@@ -7,10 +7,13 @@ typedef struct {LTP_U16 note[3],channel[3],age[3],program[16],counter,noiseNote,
  LTP_U8 channelVolume[16],expression[16],pan[16],sustain[16],gain[16];
  LTP_U8 released[4],speakerReleased,baseVolume[4],renderDirty,renderValid,bank;LTP_U16 speakerBase,speakerFallback,renderFlags;LTP_U32 renderQuantum;} MSYN;
 void MSReset(MSYN *);
-/* Banks latch at melodic note-on. Reset restores Default; existing voices
-   and percussion keep their own bank, and speaker routing is unchanged. */
+/* Instrument banks latch at note-on: held and released voices keep theirs.
+   MSReset restores Default; banks 0/1 share legacy percussion, banks 2/3
+   use their own drum maps. Speaker routing is unchanged. */
 #define MS_BANK_DEFAULT 0
 #define MS_BANK_CHAMBER 1
+#define MS_BANK_STAGE INST_BANK_STAGE
+#define MS_BANK_REFERENCE INST_BANK_REFERENCE
 LTP_U16 MSBank(MSYN *,LTP_U16);
 /* 0 legacy; 1 prepared speaker; 2 octave-fold low MIDI into PSG. */
 void MSSpeakerMode(MSYN *,LTP_U16);

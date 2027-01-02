@@ -1,5 +1,6 @@
 WORD SCStart(void);
 WORD SCBank(WORD);
+WORD SCBanks(void);
 WORD SCPump(void);
 WORD SCStop(void);
 WORD SCPause(void);

@@ -50,4 +50,6 @@ DWORD MCEXPORT MciString(LPSTR,LPSTR,WORD,HWND);
 WORD MCEXPORT MciError(DWORD,LPSTR,WORD);
 WORD MCEXPORT MciPump(void);
 WORD MCEXPORT MciBank(WORD,WORD);
+/* Optional bank-count query; absent on legacy two-bank providers. */
+WORD MCEXPORT MciBanks(void);
 #endif
