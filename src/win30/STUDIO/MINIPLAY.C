@@ -28,6 +28,10 @@ typedef WORD (FAR PASCAL *BANKSET)(WORD, WORD);
 typedef WORD (FAR PASCAL *PUMP)(void);
 static CMD command;
 static BANKSET setBank;
+typedef WORD (FAR PASCAL *BANKCOUNT)(void);
+static WORD banks=2;
+static BANKCOUNT countBanks;
+static const char *bankName[4]={"Default","Chamber","Stage","Reference"};
 static PUMP midiPump, midiIdle;             /* the second one uses spare time */
 static WORD spare;                          /* it has not said no yet */
 
@@ -392,7 +396,7 @@ static void show(void)
     PnSet(IDM_PLAY, NULL, -1, playing && !paused ? K_BACK : K_LIT, playing && !paused ? K_LIT : K_BACK);
     PnSet(IDM_PAUSE, NULL, -1, paused ? K_BACK : K_WARN, paused ? K_WARN : K_BACK);
     PnSet(IDM_REPEAT, NULL, -1, repeat ? K_BACK : K_SOFT, repeat ? K_L1 : K_BACK);
-    PnSet(IDM_BANK, bank ? "Chamber" : pnX ? "Default" : "Bank", -1, bank ? K_BACK : K_SOFT, bank ? K_L4 : K_BACK);
+    PnSet(IDM_BANK, bank==3&&!pnX?"Ref.":bankName[bank], -1, bank ? K_BACK : K_SOFT, bank ? K_L4 : K_BACK);
     showList();
 }
 
@@ -688,16 +692,18 @@ static void choose(int id)
         say(repeat ? "The list plays again and again" : "The list plays once");
         show();
         break;
-    case IDM_BANK:
-        if (device && setBank(device, bank ^ 1)) {
+    case IDM_BANK: {
+        WORD next=(bank+1)%banks;
+        if (device && setBank(device, next)) {
             say("The sound bank is not available");
             break;
         }
-        bank ^= 1;
-        WritePrivateProfileString("FauxBlaster", "Bank", bank ? "1" : "0", ini);
-        say(bank ? "MIDI plays with the Chamber sounds" : "MIDI plays with the Default sounds");
+        bank=next;
+        WritePrivateProfileString("FauxBlaster","Bank",bank==0?"0":bank==1?"1":bank==2?"2":"3",ini);
+        wsprintf(text,"MIDI plays with the %s sounds",(LPSTR)bankName[bank]);say(text);
         show();
         break;
+    }
     case IDM_KEYS:   about(1); break;
     case IDM_ABOUT:  about(0); break;
     case IDM_EXIT:   PostMessage(win, WM_CLOSE, 0, 0L); break;
@@ -848,7 +854,6 @@ LONG FAR PASCAL WndProc(HWND w, unsigned m, WORD a, LONG b)
         return 0;
     case WM_INITMENUPOPUP:
         CheckMenuItem((HMENU)a, IDM_REPEAT, repeat ? MF_CHECKED : MF_UNCHECKED);
-        CheckMenuItem((HMENU)a, IDM_BANK, bank ? MF_CHECKED : MF_UNCHECKED);
         EnableMenuItem((HMENU)a, IDM_PAUSE, playing ? MF_ENABLED : MF_GRAYED);
         return 0;
     case WM_LBUTTONDOWN:
@@ -945,7 +950,7 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
     FmtSetProgress(progress);
     strcpy(ini, directory);
     strcat(ini, "WINAMP.INI");
-    bank = GetPrivateProfileInt("FauxBlaster", "Bank", 0, ini) == 1;
+    bank = GetPrivateProfileInt("FauxBlaster", "Bank", 0, ini);
     repeat = GetPrivateProfileInt("FauxBlaster", "Repeat", 0, ini) == 1;
     strcpy(text, directory);
     strcat(text, "MCITNDY.DLL");
@@ -955,6 +960,9 @@ int PASCAL WinMain(HINSTANCE inst, HINSTANCE previous, LPSTR cmd, int showHow)
         midiPump = (PUMP)GetProcAddress(module, (LPSTR)900L);
         midiIdle = (PUMP)GetProcAddress(module, (LPSTR)906L);
         setBank = (BANKSET)GetProcAddress(module, (LPSTR)905L);
+        countBanks=(BANKCOUNT)GetProcAddress(module,(LPSTR)907L);
+        banks=countBanks&&countBanks()==4?4:2;
+        if(bank>=banks)bank=0;
     }
     if (module < 32 || !command || !setBank) {
         MessageBox(NULL, "A sound file is missing or old. Copy the whole kit again and start with GO from DOS.", TITLE, MB_OK | MB_ICONEXCLAMATION);

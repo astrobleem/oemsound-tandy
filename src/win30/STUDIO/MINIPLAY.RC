@@ -20,7 +20,7 @@ BEGIN
   MENUITEM "&Last song\tLeft", IDM_LAST
   MENUITEM SEPARATOR
   MENUITEM "&Repeat list\tR", IDM_REPEAT
-  MENUITEM "&Chamber sounds\tB", IDM_BANK
+  MENUITEM "&Next MIDI sound bank\tB", IDM_BANK
  END
  POPUP "&Help"
  BEGIN
@@ -48,7 +48,7 @@ BEGIN
   MENUITEM "&Last song\tLeft", IDM_LAST
   MENUITEM SEPARATOR
   MENUITEM "&Repeat list\tR", IDM_REPEAT
-  MENUITEM "&Chamber sounds\tB", IDM_BANK
+  MENUITEM "&Next MIDI sound bank\tB", IDM_BANK
  END
  POPUP "&?"
  BEGIN

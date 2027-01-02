@@ -198,7 +198,7 @@ static void step(void)
         status();
     } else if (k == 18) {
         if (any(12))
-            call("bank", MDInstrumentBank(h, any(2)));
+            call("bank", MDInstrumentBank(h, any(4)));
         else {
             call("end", MDCommit(h, info.generation, at, 1));
             pass(500);
@@ -239,7 +239,7 @@ int main(int n, char **a)
         if (!any(3))
             call("voices", MDVoiceMode(h, voices[any(4)]));
         if (any(2))
-            call("bank", MDInstrumentBank(h, any(3)));
+            call("bank", MDInstrumentBank(h, any(5)));
         call("timing", MDTiming(h, policy));
         origin = 0;
         if (!any(3)) {

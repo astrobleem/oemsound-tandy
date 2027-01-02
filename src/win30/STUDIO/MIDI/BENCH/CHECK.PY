@@ -56,7 +56,7 @@ class Bench:
         self.out.mkdir(parents=True)
         for folder in (OLD, HERE, *([HERE.parent] if new else [])):
             for f in folder.iterdir():
-                if f.suffix in ('.C', '.H'):
+                if f.suffix.upper() in ('.C', '.H'):
                     (self.out/f.name).write_bytes(B.crlf(f.read_bytes()))
         if not new:
             for f, (was, now) in FIXES.items():
@@ -65,7 +65,7 @@ class Bench:
                 (self.out/f).write_bytes(data.replace(was, now))
         fast = B.FAST if new else '/AS /Od'
         parts = {'TIMECLK': ('/AS /Os' if new else '/AS /Od')+' /DTC_HOST /DCHIPLOG /Dend=tcend', 'MIDICLK': fast+' /DWEP=WEP2', 'MIDISYN': fast,
-                 'MCITNDY': fast+' /DWEP=WEP3', 'SMF': fast, **(dict(SONG=fast) if new else dict(INSTR=fast, MCIPSG=fast)),
+                 'MCITNDY': fast+' /DWEP=WEP3', 'SMF': fast, **(dict(SONG=fast, STBANK=fast) if new else dict(INSTR=fast, MCIPSG=fast)),
                  'SHIM': '/AS /Od', main: '/AS /Od'}
         lines = ['CL /nologo /c /G0 /Gw /Gs /W3 %s %s.C >> BUILD.LOG\nIF ERRORLEVEL 1 GOTO FAIL' % (v, k) for k, v in parts.items()]
         names = list(parts)
@@ -196,7 +196,7 @@ def main():
         bad += wrong
 
     songs = [(HERE.parents[1]/'DEMO.MID').read_bytes(), *[f.read_bytes() for f in a.song], *SONGS.songs()]
-    for what, bank, options in (('speaker free', 0, '0 0'), ('speaker taken', 0, '0 1'), ('Chamber, from disk', 1, '1 0'), ('in pieces', 0, '2 0')):
+    for what, bank, options in (('speaker free', 0, '0 0'), ('speaker taken', 0, '0 1'), ('Chamber, from disk', 1, '1 0'), ('Stage', 2, '0 0'), ('Reference, from disk', 3, '1 0'), ('in pieces', 0, '2 0')):
         wrong = changes = short = short_old = 0
         for j in range(0, len(songs), 12):
             part = songs[j:j+12]

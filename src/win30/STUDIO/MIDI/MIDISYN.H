@@ -14,6 +14,8 @@
 #include "LTPBASE.H"
 #define MS_BANK_DEFAULT 0
 #define MS_BANK_CHAMBER 1
+#define MS_BANK_STAGE 2
+#define MS_BANK_REFERENCE 3
 #define MS_SPEAKER 1            /* low notes and overflow go to the speaker */
 #define MS_FOLD    2            /* low notes move up an octave or more */
 typedef struct {

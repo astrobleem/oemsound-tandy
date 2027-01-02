@@ -49,7 +49,7 @@ PROGRAMS = {
 }
 # The MIDI driver: the folder MIDI holds what differs from the published one.
 MIDI = 'src/win30/STUDIO/MIDI'
-SYNTH = [(MIDI, 'MIDISYN.C'), (MIDI, 'MIDISYN.H')] + [(WINLIB, n) for n in ('LTPBASE.H', 'LTMATH.H', 'PERIODS.H', 'PITNOTES.H', 'MIDIMSG.H', 'ENTRY.ASM')]
+SYNTH = [(MIDI, n) for n in ('MIDISYN.C', 'MIDISYN.H', 'STBANK.C', 'STBANK.H')] + [(WINLIB, n) for n in ('LTPBASE.H', 'LTMATH.H', 'PERIODS.H', 'PITNOTES.H', 'MIDIMSG.H', 'ENTRY.ASM', 'INSTR.C', 'INSTR.H', 'gm168.h')]
 FAST = '/ASw /Ot /Oi /Ol /Oe /Og'
 LIBRARIES = {
     'RAWCLK': ('/AS /Os', [(MIDI, 'TIMECLK.C'), (WINLIB, 'TIMECLK.DEF'), (WINLIB, 'TIMECLK.RSP'), (WINLIB, 'CLOCK.ASM'),

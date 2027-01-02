@@ -299,7 +299,7 @@ static WORD fill(DWORD ready)
 /* ---- transport ---- */
 WORD SongBank(WORD number)
 {
-    if (number > MS_BANK_CHAMBER)
+    if (number > MS_BANK_REFERENCE)
         return 1;
     bank = number;
     MSBank(number);

@@ -441,11 +441,16 @@ WORD MCEXPORT MciError(DWORD error, LPSTR out, WORD size)
     return 1;
 }
 
+WORD MCEXPORT MciBanks(void)
+{
+    return 4;
+}
+
 WORD MCEXPORT MciBank(WORD id, WORD bank)
 {
     if (!valid(id))
         return (WORD)MC_BADID;
-    if (bank > 1)
+    if (bank > 3)
         return (WORD)MC_PARAM;
     return SongBank(bank) ? (WORD)MC_BUSY : 0;
 }

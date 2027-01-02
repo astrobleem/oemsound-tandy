@@ -6,6 +6,7 @@
 #include "LTMATH.H"
 #include "PERIODS.H"
 #include "PITNOTES.H"
+#include "STBANK.H"
 
 /* Attenuation for each 55 ms step after the note-on. Rows 0..10 are the
    Default bank with three drums at the end, rows 11..18 the Chamber bank. */
@@ -44,6 +45,16 @@ static LTP_U32 rendered;
 static LTP_U16 bend[16];                /* 4096 is no bend */
 static LTP_U8 gain[16], sustain[16], modulation[16], preset[16];
 static LTP_U8 level[16], expression[16];
+/* Only packed Reference rows need expansion; one tiny row per sounding PSG voice. */
+static LTP_U8 expanded[2][4][16];
+static const LTP_U8 *voiceCurve(MSSET *s,MSVOICE *v,const LTP_U8 *curve,LTP_U16 packed)
+{
+    LTP_U8 *row;unsigned i;
+    if(!packed)return curve;
+    row=expanded[s-msSet][v-s->voice];
+    for(i=0;i<8;i++){row[i*2]=curve[i]>>4;row[i*2+1]=curve[i]&15;}
+    return row;
+}
 
 static void silence(MSVOICE *v)
 {
@@ -109,7 +120,7 @@ void MSFlags(LTP_U16 flags)
 
 LTP_U16 MSBank(LTP_U16 bank)
 {
-    if (bank > MS_BANK_CHAMBER)
+    if (bank > MS_BANK_REFERENCE)
         return 1;
     chamber = bank;
     return 0;
@@ -178,7 +189,7 @@ static void pitch(MSVOICE *v)
     LTP_U32 past = rendered - v->began;
     LTP_U16 p = v->period, depth = modulation[v->channel];
 
-    if (v->sways && envelopes && (vibrato || depth)) {
+    if (v->sways && envelopes && (depth || (vibrato && v->sways==1))) {
         v->steady = 0;
         if (past >= 8UL)
             p = swayed(v, (LTP_U16)past, depth);
@@ -513,8 +524,15 @@ static void drumOn(LTP_U32 step, LTP_U16 key, LTP_U16 volume)
     MSSET *s;
     MSVOICE *v;
     const LTP_U8 *curve;
+    static unsigned packed,sways;
+    unsigned mapped;
 
-    if (key == 35 || key == 36) {
+    packed=0; /* near outputs must be in DS, not the Win16 stack */
+    if (chamber>=MS_BANK_STAGE) {
+        mapped=chamber==MS_BANK_REFERENCE?InstReferenceDrum(key):InstStageDrum(key);
+        msNoise=mapped&7U;
+        curve=StudioCurve(chamber,mapped>>3,&packed,&sways);
+    } else if (key == 35 || key == 36) {
         msNoise = 2;
         curve = curves[KICK];
     } else if (key == 42 || key == 44 || key == 46) {
@@ -530,7 +548,7 @@ static void drumOn(LTP_U32 step, LTP_U16 key, LTP_U16 volume)
         v->base = v->velocity = (LTP_U8)volume;
         v->released = 0;
         v->began = step;
-        v->curve = curve;
+        v->curve = packed ? voiceCurve(s,v,curve,packed) : curve;
         v->changed = 1;
     }
 }
@@ -539,14 +557,24 @@ static void noteOn(LTP_U32 step, LTP_U16 ch, LTP_U16 key, LTP_U16 volume)
 {
     MSSET *s;
     MSVOICE *v, *free, *same;
-    LTP_U16 pitch, period, sways;
+    LTP_U16 pitch, period,group;
+    static unsigned packed,sways;
+    unsigned mapped;
     const LTP_U8 *curve;
 
+    packed=0;
     for (pitch = key; pitch < 45U; pitch += 12U)
         ;
     period = periods[pitch];
-    curve = curves[chamber ? preset[ch] + CHAMBER : preset[ch]];
-    sways = preset[ch] >= 3 && preset[ch] <= 5;
+    group=preset[ch]>>4;
+    if (chamber>=MS_BANK_STAGE) {
+        mapped=chamber==MS_BANK_REFERENCE?InstReferencePreset(preset[ch]):InstStagePreset(preset[ch]);
+        curve=StudioCurve(chamber,mapped,&packed,&sways);
+        if(sways)sways=2; /* new banks follow only explicit modulation */
+    } else {
+        curve=curves[chamber?group+CHAMBER:group];
+        sways=group>=3&&group<=5;
+    }
     for (s = msSet; s <= lastSet; ++s) {
         /* The table of speaker notes ends at 96. */
         if (s->mode == MS_SPEAKER && (key < 45 || (ch == 15 && key <= 96) ||
@@ -580,7 +608,7 @@ static void noteOn(LTP_U32 step, LTP_U16 ch, LTP_U16 key, LTP_U16 volume)
         v->base = v->velocity = (LTP_U8)volume;
         v->released = 0;
         v->began = step;
-        v->curve = curve;
+        v->curve = packed ? voiceCurve(s,v,curve,packed) : curve;
         v->sways = (LTP_U8)sways;
         v->changed = 1;
     }
@@ -609,7 +637,7 @@ void MSApply(LTP_U32 step, LTP_U16 status, LTP_U16 a, LTP_U16 b)
         control(ch, a, b);
         break;
     case 12:
-        preset[ch] = (LTP_U8)(a >> 4);
+        preset[ch] = (LTP_U8)a;
         break;
     case 14:
         bend[ch] = bendFactor(a | (b << 7));

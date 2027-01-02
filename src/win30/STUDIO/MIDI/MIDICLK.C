@@ -586,7 +586,7 @@ WORD MDAPI MDSeedBank(WORD h, DWORD gen, DWORD at, DWORD msg, WORD bank)
         return MD_BUSY;
     if (gen != info.generation)
         return MD_STALE;
-    if (bank > MD_BANK_CHAMBER || info.state != MD_OPEN || haveTime || committed || acount ||
+    if (bank > MD_BANK_REFERENCE || info.state != MD_OPEN || haveTime || committed || acount ||
             (LONG)(at - origin) > 0 || (seeded && (LONG)(at - seedAt) < 0) ||
             !MSValidMessage(msg, 1))
         return MD_BAD;
@@ -614,6 +614,11 @@ WORD MDAPI MDInstrumentBank(WORD h, WORD bank)
         return MD_BAD;
     instrumentBank = bank;
     return 0;
+}
+
+WORD MDAPI MDInstrumentBanks(void)
+{
+    return 4;
 }
 
 WORD MDAPI MDTiming(WORD h, WORD mode)
