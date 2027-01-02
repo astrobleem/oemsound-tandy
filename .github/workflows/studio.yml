@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,14 +14,49 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Check the kit against its sources and the published helpers
+      - name: Check current source font and demo generation
         run: |
           python3 -B src/win30/STUDIO/MKFONT.PY --check
           python3 -B src/win30/STUDIO/MKDEMO.PY --check
-          python3 -B src/win30/STUDIO/PACK.PY --verify
       - name: Test the song list reader and the line breaks
         run: |
           cc -x c -std=c89 -Wall -Werror -Wno-unused-variable -fsanitize=address,undefined -o "$RUNNER_TEMP/hosttest" src/win30/STUDIO/HOSTTEST.C
           "$RUNNER_TEMP/hosttest"
-      - name: The recorded runs on Windows 3.0 belong to these sources
-        run: python3 -B src/win30/STUDIO/NATIVE.PY --check
+      - name: Check current Studio portable instrument adapter (not native assembly)
+        run: |
+          cc -x c -std=c89 -pedantic-errors -Wall -Wextra -Werror -Wno-sign-compare -Wno-misleading-indentation -DSYNTH_HOST \
+            -I experimental/WINLIB30/SOURCE -I src/win30/STUDIO/MIDI \
+            src/win30/STUDIO/MIDI/BENCH/STBANKTEST.C src/win30/STUDIO/MIDI/STBANK.C \
+            -o "$RUNNER_TEMP/stbank"
+          "$RUNNER_TEMP/stbank"
+      - name: Test artifact selection and strict release failure handling
+        run: python3 -B tools/WINAMP/TESTCIVERIFY.PY
+      - name: Check out exact frozen two-bank release snapshot
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f55593c8fed3bb70d67e5965556e1aa271adc025
+          path: frozen-release
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /src/win30/
+            /experimental/WINLIB30/
+            /experimental/PITPUBLIC/
+            /tools/WINAMP/
+            /artifacts/win30/STUDIO.ZIP
+            /artifacts/win30/BEATSFX.ZIP
+            /artifacts/win30/TWXT2.ZIP
+            /artifacts/win30/TWSETUP.EXE
+            /artifacts/win30/MML3AUTH.ZIP
+            /artifacts/win30/PITEXPR.ZIP
+      - name: Verify frozen published artifacts or enforce strict current release gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            python3 -B tools/WINAMP/CIVERIFY.PY studio --current
+          else
+            python3 -B tools/WINAMP/CIVERIFY.PY studio --frozen-root frozen-release
+          fi

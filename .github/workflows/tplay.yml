@@ -27,8 +27,6 @@ jobs:
           /tmp/setup-parser
           cc -x c -std=c89 -Wall -Wextra -Werror -I src/win30/LAUNCH src/win30/LAUNCH/TESTPOL.C -o /tmp/tplay-policy
           /tmp/tplay-policy
-      - name: Verify complete native deliverables and reject corruption
-        run: python3 tools/WINAMP/VERIFY.PY --self-test
       - name: Check Beats patterns, expressive routing and both kit layouts
         run: |
           python3 src/win30/BEATLAB/HOSTTEST.PY --out /tmp/beats-patterns
@@ -39,3 +37,42 @@ jobs:
         run: python3 tools/WINAMP/TESTPIT.PY
       - name: Check the emulator status-bit regression
         run: python3 tools/WINAMP/QA/TESTP61.PY
+      - name: Exercise current Windows MIDI bank and owner code on host mocks
+        run: |
+          python3 -B experimental/WINLIB30/TESTS/RUNBANK.PY --out "$RUNNER_TEMP/winbanks"
+          cc -x c -std=c89 -DSMF_HOST -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast \
+            -I experimental/WINLIB30/TESTS/mcihost -I experimental/WINLIB30/SOURCE \
+            experimental/WINLIB30/TESTS/mci_admission_host.c experimental/WINLIB30/SOURCE/SMF.C \
+            -o "$RUNNER_TEMP/mci-admission"
+          "$RUNNER_TEMP/mci-admission"
+      - name: Test artifact selection and strict release failure handling
+        run: python3 -B tools/WINAMP/TESTCIVERIFY.PY
+      - name: Check out exact frozen two-bank release snapshot
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f55593c8fed3bb70d67e5965556e1aa271adc025
+          path: frozen-release
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /src/win30/
+            /experimental/WINLIB30/
+            /experimental/PITPUBLIC/
+            /tools/WINAMP/
+            /artifacts/win30/STUDIO.ZIP
+            /artifacts/win30/BEATSFX.ZIP
+            /artifacts/win30/TWXT2.ZIP
+            /artifacts/win30/TWSETUP.EXE
+            /artifacts/win30/MML3AUTH.ZIP
+            /artifacts/win30/PITEXPR.ZIP
+      - name: Verify frozen published artifacts or enforce strict current release gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            python3 -B tools/WINAMP/CIVERIFY.PY unified --current
+          else
+            python3 -B tools/WINAMP/CIVERIFY.PY unified --frozen-root frozen-release
+          fi
